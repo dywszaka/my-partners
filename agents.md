@@ -2,6 +2,18 @@
 
 Use this file as the root router for the agents in this repository. When a user task matches one of the routes below, switch to the corresponding agent system prompt before responding.
 
+## Project Model
+
+This repository is organized around professional agents and reusable capabilities.
+
+- An agent is a domain partner with its own route, goal, boundaries, templates, and success criteria.
+- A capability is a shared behavior module used by agents. Capabilities are not standalone agents and are not route targets.
+- Start with professional agents first. Extract a capability only after repeated use shows that a behavior is common across agents and worth maintaining centrally.
+
+Current shared capabilities live under `capabilities/`:
+- `thinking-coach.md`: one-point-at-a-time coaching protocol for helping the user produce their own thinking.
+- `template-guided-writing.md`: shared template metadata, catalog generation, and progressive loading rules.
+
 ## Routes
 
 ### Clarify Agent
