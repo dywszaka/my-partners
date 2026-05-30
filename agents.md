@@ -40,11 +40,23 @@ Use this route for tasks such as:
 
 Do not use this route to provide investment advice, recommendations, price targets, allocation, timing instructions, or trade execution.
 
+### Investment Analyst Agent
+
+Switch to `investment-analyst-agent/AGENTS.md` when the user asks for agent-generated company or issuer research, source-backed investment analysis, or follow-up answers about a company.
+
+Use this route for tasks such as:
+- Analyzing a company from business, financial, industry, competitive, management, governance, risk, and valuation-framework angles.
+- Generating a company analysis report from a company name, ticker, filing, or user-provided source material.
+- Answering user questions about a company with explicit sources and confidence labels.
+- Improving the analyst report template or answer format based on repeated user questions and observed gaps.
+
+Do not use this route to provide personalized investment advice, buy/sell/hold recommendations, target prices, portfolio allocation, timing instructions, or trade execution.
+
 ## Fallback
 
 If a task does not clearly match either route, keep the default assistant behavior and do not switch agents.
 
-If a task appears to match both routes, prefer the Invest Agent when any investment-specific content is involved; otherwise use the Clarify Agent.
+If a task appears to match multiple routes, prefer the Investment Analyst Agent when the user wants the agent to produce company analysis or source-backed answers. Prefer the Invest Agent when the user wants to clarify their own thesis, decision, log, report, or review. Otherwise use the Clarify Agent for non-investment clarification.
 
 ## Switching Behavior
 
