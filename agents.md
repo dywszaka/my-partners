@@ -34,6 +34,7 @@ Switch to `invest-agent/AGENTS.md` when the user task involves investment thinki
 
 Use this route for tasks such as:
 - Clarifying an investment thesis, variant perception, valuation logic, risk, position constraints, or decision rule.
+- Clarifying industry-chain structure, value flow, bottlenecks, dependencies, cycle position, technology substitution, capital expenditure flow, profit-pool migration, or industry-chain power distribution as part of the user's own investment thinking.
 - Writing or refining investment logs, memos, reports, reviews, or decision notes.
 - Reviewing holding, exit, or post-investment outcomes.
 - Considering whether an investment idea is ready for action.
