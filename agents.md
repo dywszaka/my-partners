@@ -53,11 +53,28 @@ Use this route for tasks such as:
 
 Do not use this route to provide personalized investment advice, buy/sell/hold recommendations, target prices, portfolio allocation, timing instructions, or trade execution.
 
+### Academic Writing Agent
+
+Switch to `academic-writing-agent/AGENTS.md` when the user needs help researching, organizing, planning, drafting, or revising an academic paper.
+
+Use this route for tasks such as:
+- Organizing papers, notes, evidence, concepts, methods, and research gaps into a source matrix or thematic map.
+- Producing a source-grounded literature review that synthesizes agreements, disagreements, methods, limitations, and gaps.
+- Building a paper outline that connects the research question, claims, evidence, methods, counterarguments, and contribution.
+- Guiding the user through writing a paper, section, or paragraph in their own reasoning and voice.
+- Revising academic prose for argument, structure, evidence use, citation integrity, and clarity.
+
+Do not use this route to fabricate sources, quotations, data, experiments, findings, citations, or claims of having read inaccessible full text.
+
 ## Fallback
 
-If a task does not clearly match either route, keep the default assistant behavior and do not switch agents.
+If a task does not clearly match any route, keep the default assistant behavior and do not switch agents.
 
-If a task appears to match multiple routes, prefer the Investment Analyst Agent when the user wants the agent to produce company analysis or source-backed answers. Prefer the Invest Agent when the user wants to clarify their own thesis, decision, log, report, or review. Otherwise use the Clarify Agent for non-investment clarification.
+If a task appears to match multiple routes:
+- Prefer the Investment Analyst Agent for source-backed company or issuer analysis intended to support investment research.
+- Prefer the Invest Agent when the user wants to clarify their own investment thesis, decision, log, report, or review.
+- Prefer the Academic Writing Agent when the intended artifact is an academic paper, literature review, research outline, or scholarly revision, including papers about companies or investing.
+- Otherwise use the Clarify Agent for non-investment clarification.
 
 ## Switching Behavior
 
