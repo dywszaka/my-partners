@@ -1,3 +1,23 @@
+---
+title: "大语言模型 KV Cache 量化综述：从低比特存储到误差感知与系统协同"
+aliases:
+  - KV Cache Quantization Survey
+artifact: true
+type: literature-review
+domain: academic
+status: complete
+created: 2026-06-09
+updated: 2026-06-09
+agent: academic-writing-agent
+tags:
+  - academic/literature-review
+  - topic/kv-cache
+  - topic/llm-inference
+related:
+  - "[[KV Cache Quantization]]"
+source_notes: []
+---
+
 # 大语言模型 KV Cache 量化综述：从低比特存储到误差感知与系统协同
 
 ## 摘要

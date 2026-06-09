@@ -10,6 +10,7 @@ Use a capability when the same behavior has appeared in multiple professional ag
 
 - `thinking-coach.md`: one-point-at-a-time coaching protocol for helping the user produce their own thinking.
 - `template-guided-writing.md`: shared template metadata, catalog generation, and progressive loading rules.
+- `obsidian-artifact-writing.md`: storage, metadata, linking, and indexing rules for durable user-facing artifacts.
 
 ## Extraction Rule
 

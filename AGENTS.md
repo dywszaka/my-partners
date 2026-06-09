@@ -13,6 +13,20 @@ This repository is organized around professional agents and reusable capabilitie
 Current shared capabilities live under `capabilities/`:
 - `thinking-coach.md`: one-point-at-a-time coaching protocol for helping the user produce their own thinking.
 - `template-guided-writing.md`: shared template metadata, catalog generation, and progressive loading rules.
+- `obsidian-artifact-writing.md`: storage and formatting rules for durable agent outputs.
+
+## Artifact Storage
+
+`obsidian-vault/` is the only repository location for durable user-facing outputs created or maintained by agents.
+
+- Store papers, literature reviews, research reports, plans, notes, datasets, source ledgers, exports, and attachments in the vault.
+- Follow `capabilities/obsidian-artifact-writing.md` whenever creating, editing, moving, downloading, or exporting an artifact.
+- Keep agent implementation files outside the vault, including `AGENTS.md`, prompts, capabilities, templates used to operate agents, scripts, docs, tests, and generated runtime catalogs.
+- Do not create new output directories inside an agent directory and do not duplicate the same artifact outside the vault.
+
+## Development Workflow
+
+After repository changes are implemented and verification passes, create one self-contained Git commit for that change set before reporting completion or moving to unrelated work.
 
 ## Routes
 
