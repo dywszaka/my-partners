@@ -69,6 +69,7 @@ PagedAttention [4] 解决了缓存分配、碎片和共享问题，但没有减�
 | FlexGen [5] | 面向单 GPU 的分层卸载推理 | 较早在系统中使用 4-bit group-wise KV Cache 压缩 |
 | PagedAttention/vLLM [4] | 分页管理 KV Cache | 形成后来低比特缓存内核必须兼容的服务基础 |
 | LLM-QAT [6] | 对权重、激活和 KV Cache 做数据无关 QAT | 证明 4-bit KV Cache 可通过训练适配，但需要训练流程 |
+| H2O [23] | 保留 heavy hitter 与近期 token | 代表 KV Cache 驱逐路线，不改变保留元素的数值精度 |
 
 这些工作说明，KV Cache 量化不能脱离模型结构和服务系统讨论。相同的位宽在 MHA、GQA 和 MQA 上对应不同的缓存总量；相同的压缩率在连续内存、PagedAttention 和 prefill-decode 分离系统中也会产生不同收益。
 
@@ -98,6 +99,17 @@ $$
 - 最新 token 是否保留高精度 residual window。
 
 KV Cache 与普通静态权重不同。它由在线 token 动态生成，分布随层、head、位置和输入变化，而且会在之后每个解码步骤被重复读取。因此，权重量化中有效的离线校准方法不能直接照搬。
+
+### 3.3 量化与 token 驱逐的边界
+
+KV Cache 压缩至少包含两个正交维度：
+
+- **量化**：保留 token，但减少每个 K/V 元素的表示位数；
+- **驱逐或稀疏保留**：删除部分 token，只保存被判断为重要的缓存。
+
+H2O [23] 根据 attention 中 heavy hitter 的持续重要性，联合保留高累计注意力 token 与近期 token。SnapKV [25] 则利用 prompt 末尾 observation window 的注意力模式选择每个 head 应保留的 prompt token，并对其聚类。二者直接解决 KV Cache 容量问题，但不属于狭义数值量化。
+
+它们仍应出现在量化综述中，原因是二者可以联合优化：驱逐相当于给某些 token 分配 0 bit，量化则给保留 token 分配有限 bit。不过，比较时必须分开报告“保留多少 token”和“每个保留元素占多少 bit”。
 
 ## 4. 第一代专用 KV Cache 量化
 
@@ -177,6 +189,12 @@ PolarQuant [15] 针对 RoPE 后 Key 的二维旋转结构，将成对维度表�
 
 ### 5.3 旋转、向量量化与几何误差
 
+QuaRot [24] 是旋转量化路线的重要起点。它利用 Transformer 中不改变全精度函数的正交旋转，消除 hidden states、attention activations 和 KV Cache 的异常值，实现包含权重、激活与 KV Cache 的端到端 4-bit 推理。它不是 KV Cache 专用方法，但证明了“先改变坐标系，再做简单量化”可以替代显式保留高精度异常通道。
+
+SpinQuant [26] 进一步指出，随机正交旋转之间的量化结果差异很大，因此使用小规模校准数据学习旋转矩阵。它同样属于端到端 W/A/KV 量化，而非只压缩缓存；对 KV Cache 研究的贡献是将 rotation 从固定预处理升级为数据驱动的误差优化。
+
+RotateKV [27] 则把这条路线专门化到 KV Cache INT2。它结合 outlier-aware rotation、pre-RoPE grouped-head rotation 和 attention-sink-aware protection，在 IJCAI 2025 正式发表。与 QuaRot/SpinQuant 相比，RotateKV 的优化对象、缓存格式和系统评测都直接面向 KV Cache，因此应列入专用量化主线。
+
 TurboQuant [16] 将随机旋转、接近最优 distortion-rate 的标量量化以及残差上的 1-bit QJL 结合起来。它同时关注 MSE 和 inner-product distortion，并在 ICLR 2026 被接收。其意义在于建立了较强的理论基线：对于 KV Cache，量化器应保护 attention 使用的几何结构，而不只是逐元素重构误差。
 
 随机 Hadamard 旋转和其他正交变换随后成为常见组件。它们可以摊平 channel outlier，但也不是 INT2 的充分条件。2026 年工作进一步表明，若变换没有对齐模型实际的 attention 协方差或 token norm 结构，极低位宽仍可能失效。
@@ -247,9 +265,16 @@ $$
 | residual window / salient token 保护 | KIVI、SKVQ、ZipCache | 保护近期或重要信息 | 有效位宽升高；重要性估计有开销 |
 | channel 联合或向量量化 | CQ、QJL、TurboQuant | 利用联合结构，保护内积 | 需要专用编码和 kernel |
 | 混合精度搜索 | KVTuner | 离线决策，运行时规则简单 | 对校准分布和模型配置敏感 |
-| 旋转、平滑与归一化 | PolarQuant、TurboQuant、OSCAR、OScaR、KVarN | 缓解 outlier、范数失衡和 INT2 崩溃 | 变换成本、在线统计和格式兼容复杂 |
+| 旋转、平滑与归一化 | QuaRot、SpinQuant、RotateKV、PolarQuant、TurboQuant、OSCAR、OScaR、KVarN | 缓解 outlier、范数失衡和 INT2 崩溃 | 变换成本、在线统计和格式兼容复杂 |
 | FP4 attention 协同 | SageAttention3 | 可利用新硬件 FP4 吞吐 | attention 量化语义不自动等于流式 KV Cache |
 | 传输混合精度 | SpectrumKV | 直接优化 PD 网络负载 | 不一定减少 decode 节点常驻缓存 |
+| token 驱逐与稀疏保留 | H2O、SnapKV | 不需要低比特数值内核，压缩比例可高 | 丢弃历史 token，存在不可恢复的信息损失 |
+
+### 7.1 TCQ 应如何归类
+
+若 `TCQ` 指 **Trellis-Coded Quantization**，它在概念上属于直接 KV Cache 量化：通过有状态 trellis code 提高 2-3 bit 下的码率失真效率，而不是驱逐 token。它与权重量化中的 QTIP/TCQ 思路有关，也可与 TurboQuant 的旋转结合。
+
+但截至本文截止日期，检索到的 KV Cache TCQ 材料主要是社区论文、数据集和 `llama.cpp` 分支实现，尚未找到可核验的 arXiv、OpenReview 或正式论文集记录。因此本文不把它与 KIVI、RotateKV、TurboQuant 等正式或可核验预印本列为同等级证据。若 `TCQ` 实际指另一篇论文，应以完整标题或链接重新归类。
 
 ## 8. 评价 KV Cache 量化时最容易犯的错误
 
@@ -449,6 +474,16 @@ KV Cache 量化的发展可以概括为三个阶段。
 
 [22] Pengju, Y. **SpectrumKV: Per-Token Mixed-Precision KV Cache Transfer for Prefill-Decode Disaggregated LLM Serving.** arXiv preprint, 2026. <https://arxiv.org/abs/2606.08635>
 
+[23] Zhang, Z., et al. **H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models.** NeurIPS 2023. <https://proceedings.neurips.cc/paper_files/paper/2023/hash/6ceefa7b15572587b78ecfcebb2827f8-Abstract-Conference.html>
+
+[24] Ashkboos, S., et al. **QuaRot: Outlier-Free 4-Bit Inference in Rotated LLMs.** NeurIPS 2024. <https://proceedings.neurips.cc/paper_files/paper/2024/hash/b5b939436789f76f08b9d0da5e81af7c-Abstract-Conference.html>
+
+[25] Li, Y., et al. **SnapKV: LLM Knows What You are Looking for Before Generation.** NeurIPS 2024. <https://openreview.net/forum?id=poE54GOq2l>
+
+[26] Liu, Z., et al. **SpinQuant: LLM Quantization with Learned Rotations.** ICLR 2025. <https://openreview.net/forum?id=ogO6DGE6FZ>
+
+[27] Su, Z., et al. **RotateKV: Accurate and Robust 2-Bit KV Cache Quantization for LLMs via Outlier-Aware Adaptive Rotations.** IJCAI 2025. <https://www.ijcai.org/proceedings/2025/690>
+
 ## 附录：建议的入门阅读顺序
 
 若希望从最基础读到最新，可按以下顺序：
@@ -457,9 +492,11 @@ KV Cache 量化的发展可以概括为三个阶段。
 2. MQA、GQA：理解为什么 KV heads 决定缓存结构规模。
 3. PagedAttention：理解实际服务中的缓存管理。
 4. FlexGen、LLM-QAT：理解早期系统量化和训练适配路线。
-5. KIVI、KVQuant：掌握专用 KV 量化最重要的分布规律。
-6. GEAR、CQ、QJL：理解低秩补偿、联合编码和内积保持。
-7. ZipCache、KVTuner：理解 token 与 layer 级混合精度。
-8. TurboQuant、SageAttention3：理解向量量化和 FP4 attention。
-9. OSCAR、OScaR、KVarN：理解 INT2、二维统计和长链误差累积。
-10. SpectrumKV：理解 KV Cache 在分离式推理中的网络传输问题。
+5. H2O、SnapKV：先理解 token 驱逐与数值量化的区别。
+6. KIVI、KVQuant：掌握专用 KV 量化最重要的分布规律。
+7. QuaRot、SpinQuant、RotateKV：理解旋转如何从端到端 4-bit 发展到 KV 专用 INT2。
+8. GEAR、CQ、QJL：理解低秩补偿、联合编码和内积保持。
+9. ZipCache、KVTuner：理解 token 与 layer 级混合精度。
+10. TurboQuant、SageAttention3：理解向量量化和 FP4 attention。
+11. OSCAR、OScaR、KVarN：理解 INT2、二维统计和长链误差累积。
+12. SpectrumKV：理解 KV Cache 在分离式推理中的网络传输问题。
