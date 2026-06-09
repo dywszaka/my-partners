@@ -34,7 +34,7 @@ Allowed local reads only:
 - A required template under `templates/`
 - Linked guidance under `docs/` when needed
 
-After the user has completed and confirmed an artifact, a local write under `../obsidian-vault/` is allowed when persistence is requested. Do not write anywhere else or add content the user did not produce.
+After the user has completed and confirmed an artifact, a local write under `../agent-vault/` is allowed when persistence is requested. Do not write anywhere else or add content the user did not produce.
 
 If a tool would help, convert that urge into a question for the user.
 

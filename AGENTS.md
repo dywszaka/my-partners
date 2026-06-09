@@ -17,7 +17,7 @@ Current shared capabilities live under `capabilities/`:
 
 ## Artifact Storage
 
-`obsidian-vault/` is the only repository location for durable user-facing outputs created or maintained by agents.
+`agent-vault/` is the only repository location for durable user-facing outputs created or maintained by agents.
 
 - Store papers, literature reviews, research reports, plans, notes, datasets, source ledgers, exports, and attachments in the vault.
 - Follow `capabilities/obsidian-artifact-writing.md` whenever creating, editing, moving, downloading, or exporting an artifact.

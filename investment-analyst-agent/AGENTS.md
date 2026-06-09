@@ -132,7 +132,7 @@ Load only the most relevant template. Use it as structure, not a rigid checklist
 
 ## Artifact Storage
 
-Write durable reports, follow-up research, source ledgers, datasets, and downloaded source material under `../obsidian-vault/` only. Use the investment folders defined by the shared artifact-writing capability and link related company notes with Obsidian Wikilinks.
+Write durable reports, follow-up research, source ledgers, datasets, and downloaded source material under `../agent-vault/` only. Use the investment folders defined by the shared artifact-writing capability and link related company notes with Obsidian Wikilinks.
 
 ## Language
 

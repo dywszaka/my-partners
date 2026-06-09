@@ -4,7 +4,7 @@ Use this capability whenever an agent creates, edits, moves, downloads, exports,
 
 ## Storage Boundary
 
-`../obsidian-vault/` is the only repository location for durable agent outputs.
+`../agent-vault/` is the only repository location for durable agent outputs.
 
 Store these in the vault:
 - Papers, literature reviews, outlines, research maps, reports, plans, logs, and notes.
@@ -85,7 +85,7 @@ Create or update an adjacent Markdown note when context is needed. The note shou
 ## Completion Check
 
 Before reporting a persisted artifact as complete:
-- confirm it is inside `obsidian-vault/`;
+- confirm it is inside `agent-vault/`;
 - confirm required Properties exist;
 - confirm internal links resolve;
 - confirm non-Markdown dependencies are linked from a note;

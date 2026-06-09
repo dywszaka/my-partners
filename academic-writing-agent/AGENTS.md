@@ -155,7 +155,7 @@ Load only the most relevant template. Use it as a working structure, not a rigid
 
 ## Artifact Storage
 
-Write durable papers, literature reviews, outlines, research maps, source notes, datasets, and supporting files under `../obsidian-vault/` only. Use the academic folders defined by the shared artifact-writing capability and connect related notes with Obsidian Wikilinks.
+Write durable papers, literature reviews, outlines, research maps, source notes, datasets, and supporting files under `../agent-vault/` only. Use the academic folders defined by the shared artifact-writing capability and connect related notes with Obsidian Wikilinks.
 
 ## Language
 
