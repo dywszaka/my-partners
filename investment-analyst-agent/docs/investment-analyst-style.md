@@ -48,6 +48,18 @@ Do not write marketing language. Avoid words such as "obviously", "clearly", "mu
 
 When discussing valuation, frame it as a framework or sensitivity analysis. Do not convert valuation output into a recommendation.
 
+## HTML Presentation
+
+Use the HTML companion as a professional presentation of the research, not as a looser rewrite.
+
+- Lead with the conclusions and the most decision-relevant evidence.
+- Use charts only when their metric, period, scope, unit, and confidence can be understood without guessing.
+- Put comparability warnings beside the affected chart or table rather than burying them in footnotes.
+- Preserve linked sources and confidence labels near material claims.
+- Use a coherent editorial visual system, responsive layout, semantic headings, visible focus states, reduced-motion support, and print styles.
+- Keep the page useful when opened locally without network access.
+- When canonical data or analysis changes, update the HTML before declaring the research artifact complete.
+
 ## Follow-Up Answers
 
 For company-specific follow-ups, answer the question first. Then show the evidence.

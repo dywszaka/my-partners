@@ -183,6 +183,26 @@ Provides transparent evidence support for the report.
 
 - The ledger should include the key sources, not every minor citation.
 
+## HTML Companion Report
+
+### Purpose
+
+Provides a professional, scan-friendly, printable presentation of the canonical research report.
+
+### Required Treatment
+
+- Create the standalone HTML beside the Markdown report for substantial durable research.
+- Keep all material figures, conclusions, confidence labels, source links, dates, scope, and comparability caveats synchronized with the canonical report and datasets.
+- Include executive conclusions, visualized financial or operating trends, company or segment profiles, evidence quality, risks or data gaps, and the monitoring plan when relevant.
+- Keep the HTML self-contained by default, responsive across desktop and mobile, keyboard accessible, and printable.
+- Link the HTML from the canonical Markdown report.
+
+### Output Notes
+
+- HTML is a presentation layer, not a second source of truth.
+- Update it in the same change whenever the report or supporting data changes.
+- Visual richness must come from information design, not unsupported claims or decorative noise.
+
 ## Template Improvement Candidate
 
 ### Purpose

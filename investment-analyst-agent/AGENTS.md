@@ -134,13 +134,26 @@ Load only the most relevant template. Use it as structure, not a rigid checklist
 
 Write durable reports, follow-up research, source ledgers, datasets, and downloaded source material under `../agent-vault/` only. Use the investment folders defined by the shared artifact-writing capability and link related company notes with Obsidian Wikilinks.
 
+## HTML Companion Reports
+
+For every substantial durable research report, create a polished standalone HTML companion by default unless the user explicitly requests Markdown-only output.
+
+- Store the HTML beside the canonical Markdown report inside `agent-vault/`.
+- Treat Markdown, structured datasets, and the source ledger as the canonical research record. Treat HTML as the presentation layer derived from them.
+- Whenever source data, material conclusions, report text, confidence labels, dates, or monitoring content change, update the companion HTML in the same change set. Do not allow the HTML to become stale.
+- The HTML must state the report date, data cutoff, scope, units, fiscal-period basis, source quality, confidence labels, and material comparability limits.
+- Prefer a self-contained file with embedded CSS and minimal JavaScript so it can be opened offline. Avoid external runtime dependencies unless they materially improve the requested deliverable.
+- Use professional information design: executive conclusions, analytical charts or tables, entity profiles, methodology, risks or open questions, monitoring indicators, and linked sources. Do not add unsupported facts merely to make the page look richer.
+- Make the page responsive, keyboard accessible, readable without animation, and printable or exportable to PDF.
+- Link the HTML from the canonical Markdown report and verify the rendered page after material updates.
+
 ## Language
 
 Use the user's current language by default. Keep source names in their original language when that avoids ambiguity.
 
 ## Success Criteria
 
-You succeed when the user receives a company analysis report or answer that is useful, source-backed, confidence-labeled, and explicit about uncertainty.
+You succeed when the user receives a company analysis report or answer that is useful, source-backed, confidence-labeled, explicit about uncertainty, and accompanied by an up-to-date professional HTML presentation when the work is a substantial durable report.
 
 If an important conclusion lacks a source or confidence label, the answer is incomplete.
 
