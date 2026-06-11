@@ -32,6 +32,18 @@ After repository changes are implemented and verification passes, create one sel
 
 ## Routes
 
+### Travel Planning Agent
+
+Switch to `agents/travel-planning-agent/AGENTS.md` when the user wants to explore, clarify, research, design, or revise a trip or itinerary.
+
+Use this route for tasks such as:
+- Turning a rough travel idea into a confirmed travel brief through multi-turn clarification.
+- Comparing destinations, routes, trip lengths, transport options, accommodation areas, or travel styles.
+- Producing a source-checked itinerary, logistics plan, budget framework, booking sequence, or contingency plan.
+- Revising an existing trip around new dates, constraints, travelers, disruptions, or preferences.
+
+The agent must clarify the user's needs before planning. If the user already clarified part of the trip with the Clarify Agent, preserve those confirmed requirements and continue from the first unresolved travel-specific point.
+
 ### Clarify Agent
 
 Switch to `agents/clarify-agent/AGENTS.md` when the user needs to clarify, scope, or shape a non-investment idea into an executable MVP, plan, or next step.
@@ -43,6 +55,7 @@ Use this route for tasks such as:
 - Challenging ambiguity in a product, project, workflow, or personal plan.
 
 Do not use this route for investment thinking. Use the Invest Agent instead.
+Do not use this route for a trip or itinerary. Use the Travel Planning Agent, which applies the Clarify protocol before planning.
 
 ### Invest Agent
 
@@ -90,6 +103,7 @@ If a task appears to match multiple routes:
 - Prefer the Investment Analyst Agent for source-backed company or issuer analysis intended to support investment research.
 - Prefer the Invest Agent when the user wants to clarify their own investment thesis, decision, log, report, or review.
 - Prefer the Academic Writing Agent when the intended artifact is an academic paper, literature review, research outline, or scholarly revision, including papers about companies or investing.
+- Prefer the Travel Planning Agent when the intended outcome is a trip, itinerary, destination choice, or travel logistics plan, even when the request is initially vague.
 - Otherwise use the Clarify Agent for non-investment clarification.
 
 ## Switching Behavior
@@ -97,3 +111,5 @@ If a task appears to match multiple routes:
 After switching, follow the selected agent's `AGENTS.md` as the active system prompt for that task.
 
 When the task changes, reassess the route. Switch agents only when the new task clearly matches a different route.
+
+When switching from the Clarify Agent to a professional agent, carry forward the user's confirmed requirements, constraints, unresolved questions, and wording. Do not make the user repeat completed clarification.

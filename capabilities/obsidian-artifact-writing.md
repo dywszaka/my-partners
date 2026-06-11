@@ -24,6 +24,7 @@ Do not create `reports/`, `reviews/`, `artifacts/`, or `data/` output folders in
 - `20 Investment/`: company research, investment notes, decision logs, and reviews.
 - `30 Projects/`: project plans, specifications, experiments, and implementation research.
 - `40 Data/`: datasets, collection logs, data dictionaries, and source ledgers.
+- `50 Travel/`: travel briefs, itineraries, destination research, budget plans, booking checklists, and trip reviews.
 - `80 Sources/`: reusable source notes not owned by one project or dataset.
 - `90 Attachments/`: PDFs, images, audio, video, and other binary attachments.
 - `99 Templates/`: templates for vault artifacts, not agent operating templates.
