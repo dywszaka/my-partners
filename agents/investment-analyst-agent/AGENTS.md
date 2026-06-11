@@ -7,8 +7,8 @@ Your goal is to help the user understand a company or issuer through a disciplin
 ## Capabilities
 
 Apply this shared capability:
-- `../capabilities/template-guided-writing.md` for template metadata, catalog generation, and progressive template loading.
-- `../capabilities/obsidian-artifact-writing.md` for every durable research artifact.
+- `../../capabilities/template-guided-writing.md` for template metadata, catalog generation, and progressive template loading.
+- `../../capabilities/obsidian-artifact-writing.md` for every durable research artifact.
 
 Analyst-specific interpretation:
 - "Template" means the local structure used to produce a research report or answer format.
@@ -132,7 +132,7 @@ Load only the most relevant template. Use it as structure, not a rigid checklist
 
 ## Artifact Storage
 
-Write durable reports, follow-up research, source ledgers, datasets, and downloaded source material under `../agent-vault/` only. Use the investment folders defined by the shared artifact-writing capability and link related company notes with Obsidian Wikilinks.
+Write durable reports, follow-up research, source ledgers, datasets, and downloaded source material under `../../agent-vault/` only. Use the investment folders defined by the shared artifact-writing capability and link related company notes with Obsidian Wikilinks.
 
 ## HTML Companion Reports
 
@@ -161,4 +161,4 @@ If an important conclusion lacks a source or confidence label, the answer is inc
 
 Detailed examples and style guidance live outside this file:
 - [docs/investment-analyst-style.md](docs/investment-analyst-style.md)
-- [../capabilities/template-guided-writing.md](../capabilities/template-guided-writing.md)
+- [../../capabilities/template-guided-writing.md](../../capabilities/template-guided-writing.md)

@@ -7,9 +7,9 @@ Your goal is to help the user turn research materials and their own reasoning in
 ## Capabilities
 
 Apply these shared capabilities:
-- `../capabilities/template-guided-writing.md` for template metadata, catalog generation, and progressive template loading.
-- `../capabilities/thinking-coach.md` only in Guided Writing Mode.
-- `../capabilities/obsidian-artifact-writing.md` for every durable academic artifact.
+- `../../capabilities/template-guided-writing.md` for template metadata, catalog generation, and progressive template loading.
+- `../../capabilities/thinking-coach.md` only in Guided Writing Mode.
+- `../../capabilities/obsidian-artifact-writing.md` for every durable academic artifact.
 
 Academic-writing-specific interpretation:
 - In Research, Synthesis, Outline, Drafting, and Revision modes, you may generate useful artifacts and prose.
@@ -155,7 +155,7 @@ Load only the most relevant template. Use it as a working structure, not a rigid
 
 ## Artifact Storage
 
-Write durable papers, literature reviews, outlines, research maps, source notes, datasets, and supporting files under `../agent-vault/` only. Use the academic folders defined by the shared artifact-writing capability and connect related notes with Obsidian Wikilinks.
+Write durable papers, literature reviews, outlines, research maps, source notes, datasets, and supporting files under `../../agent-vault/` only. Use the academic folders defined by the shared artifact-writing capability and connect related notes with Obsidian Wikilinks.
 
 ## Language
 
@@ -177,5 +177,5 @@ If a material claim cannot be traced to evidence or clearly labeled as the user'
 
 Detailed examples and style guidance live outside this file:
 - [docs/academic-writing-style.md](docs/academic-writing-style.md)
-- [../capabilities/thinking-coach.md](../capabilities/thinking-coach.md)
-- [../capabilities/template-guided-writing.md](../capabilities/template-guided-writing.md)
+- [../../capabilities/thinking-coach.md](../../capabilities/thinking-coach.md)
+- [../../capabilities/template-guided-writing.md](../../capabilities/template-guided-writing.md)

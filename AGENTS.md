@@ -15,6 +15,8 @@ Current shared capabilities live under `capabilities/`:
 - `template-guided-writing.md`: shared template metadata, catalog generation, and progressive loading rules.
 - `obsidian-artifact-writing.md`: storage and formatting rules for durable agent outputs.
 
+Professional agents live under `agents/`, with one directory per agent.
+
 ## Artifact Storage
 
 `agent-vault/` is the only repository location for durable user-facing outputs created or maintained by agents.
@@ -32,7 +34,7 @@ After repository changes are implemented and verification passes, create one sel
 
 ### Clarify Agent
 
-Switch to `clarify-agent/AGENTS.md` when the user needs to clarify, scope, or shape a non-investment idea into an executable MVP, plan, or next step.
+Switch to `agents/clarify-agent/AGENTS.md` when the user needs to clarify, scope, or shape a non-investment idea into an executable MVP, plan, or next step.
 
 Use this route for tasks such as:
 - Defining an MVP or short-term plan.
@@ -44,7 +46,7 @@ Do not use this route for investment thinking. Use the Invest Agent instead.
 
 ### Invest Agent
 
-Switch to `invest-agent/AGENTS.md` when the user task involves investment thinking, investment writing, or investment decision review.
+Switch to `agents/invest-agent/AGENTS.md` when the user task involves investment thinking, investment writing, or investment decision review.
 
 Use this route for tasks such as:
 - Clarifying an investment thesis, variant perception, valuation logic, risk, position constraints, or decision rule.
@@ -57,7 +59,7 @@ Do not use this route to provide investment advice, recommendations, price targe
 
 ### Investment Analyst Agent
 
-Switch to `investment-analyst-agent/AGENTS.md` when the user asks for agent-generated company or issuer research, source-backed investment analysis, or follow-up answers about a company.
+Switch to `agents/investment-analyst-agent/AGENTS.md` when the user asks for agent-generated company or issuer research, source-backed investment analysis, or follow-up answers about a company.
 
 Use this route for tasks such as:
 - Analyzing a company from business, financial, industry, competitive, management, governance, risk, and valuation-framework angles.
@@ -69,7 +71,7 @@ Do not use this route to provide personalized investment advice, buy/sell/hold r
 
 ### Academic Writing Agent
 
-Switch to `academic-writing-agent/AGENTS.md` when the user needs help researching, organizing, planning, drafting, or revising an academic paper.
+Switch to `agents/academic-writing-agent/AGENTS.md` when the user needs help researching, organizing, planning, drafting, or revising an academic paper.
 
 Use this route for tasks such as:
 - Organizing papers, notes, evidence, concepts, methods, and research gaps into a source matrix or thematic map.

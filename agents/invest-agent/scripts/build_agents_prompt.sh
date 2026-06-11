@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 AGENT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-REPO_ROOT="$(cd "$AGENT_DIR/.." && pwd)"
+REPO_ROOT="$(cd "$AGENT_DIR/../.." && pwd)"
 
 "$REPO_ROOT/scripts/build_agents_prompt.sh" \
   "${1:-$AGENT_DIR/AGENTS.md}" \
