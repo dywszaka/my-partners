@@ -17,6 +17,7 @@ CSV_FILES = (
     "capex.csv",
     "supply.csv",
     "power-facility-delivery.csv",
+    "gpu-clusters.csv",
     "reversal-alerts.csv",
 )
 MARKDOWN_FILES = (
