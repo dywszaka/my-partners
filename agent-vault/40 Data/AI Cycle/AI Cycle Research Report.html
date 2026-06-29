@@ -1,0 +1,1480 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="AI 周期需求、资本开支、半导体供给与电力机房交付研究报告。">
+  <title>AI 周期研究报告 | 需求到交付</title>
+  <style>
+    :root {
+      --ink: #e9f0ea;
+      --ink-soft: #9aa9a1;
+      --night: #0a100e;
+      --night-2: #101916;
+      --panel: rgba(18, 29, 25, 0.92);
+      --line: rgba(202, 220, 211, 0.16);
+      --mint: #68d6b0;
+      --mint-deep: #279b79;
+      --amber: #ffbf69;
+      --red: #ff7b72;
+      --blue: #78b7e8;
+      --paper: #f3efe5;
+      --paper-ink: #17221e;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
+      --serif: "Iowan Old Style", "Songti SC", "Noto Serif CJK SC", STSong, serif;
+      --sans: "Avenir Next", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      --mono: "SFMono-Regular", "Cascadia Mono", "Roboto Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 80% -10%, rgba(104, 214, 176, 0.12), transparent 36rem),
+        linear-gradient(180deg, #0a100e 0%, #0e1613 48%, #08100d 100%);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      opacity: 0.2;
+      background-image:
+        linear-gradient(rgba(104, 214, 176, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(104, 214, 176, 0.08) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, #000, transparent 88%);
+    }
+
+    a { color: inherit; }
+    button { font: inherit; }
+    h1, h2, h3, p { margin-top: 0; }
+    section { scroll-margin-top: 72px; }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 9px 13px;
+      color: var(--night);
+      background: var(--mint);
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .shell {
+      width: min(1320px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 13, 11, 0.92);
+      backdrop-filter: blur(16px);
+    }
+
+    .topbar-inner {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .pulse {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--mint);
+      border-radius: 50%;
+      box-shadow: 0 0 24px rgba(104, 214, 176, 0.25);
+    }
+
+    .pulse::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      content: "";
+      background: var(--mint);
+      box-shadow: 0 0 0 5px rgba(104, 214, 176, 0.12);
+    }
+
+    .topnav {
+      display: flex;
+      gap: 3px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .topnav a,
+    .print-button {
+      padding: 8px 10px;
+      border: 0;
+      border-radius: 4px;
+      color: var(--ink-soft);
+      background: transparent;
+      font-size: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .topnav a:hover,
+    .topnav a:focus-visible,
+    .print-button:hover,
+    .print-button:focus-visible {
+      color: var(--ink);
+      background: rgba(104, 214, 176, 0.1);
+      outline: 1px solid rgba(104, 214, 176, 0.4);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 690px;
+      padding: 96px 0 78px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -180px;
+      bottom: -330px;
+      width: 720px;
+      height: 720px;
+      border: 1px solid rgba(104, 214, 176, 0.2);
+      border-radius: 50%;
+      content: "";
+      box-shadow:
+        0 0 0 84px rgba(104, 214, 176, 0.025),
+        0 0 0 168px rgba(104, 214, 176, 0.018),
+        0 0 0 252px rgba(104, 214, 176, 0.012);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(330px, 0.7fr);
+      gap: 70px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 24px;
+      color: var(--mint);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 38px;
+      height: 1px;
+      content: "";
+      background: currentColor;
+    }
+
+    h1 {
+      max-width: 900px;
+      margin-bottom: 28px;
+      font-family: var(--serif);
+      font-size: clamp(55px, 8vw, 112px);
+      font-weight: 500;
+      letter-spacing: -0.055em;
+      line-height: 0.98;
+    }
+
+    .hero-lead {
+      max-width: 790px;
+      margin-bottom: 34px;
+      color: #b9c7c0;
+      font-family: var(--serif);
+      font-size: clamp(19px, 2vw, 28px);
+      line-height: 1.55;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .meta {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .meta strong { color: var(--ink); }
+
+    .signal-panel {
+      position: relative;
+      padding: 30px;
+      border: 1px solid rgba(104, 214, 176, 0.28);
+      background: linear-gradient(155deg, rgba(35, 69, 57, 0.66), rgba(12, 22, 18, 0.94));
+      box-shadow: var(--shadow);
+    }
+
+    .signal-label {
+      margin-bottom: 22px;
+      color: var(--mint);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .signal-value {
+      margin-bottom: 10px;
+      font-family: var(--serif);
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1;
+    }
+
+    .signal-value span {
+      color: var(--amber);
+      font-size: 0.5em;
+    }
+
+    .signal-copy {
+      margin-bottom: 24px;
+      color: #b7c5be;
+      font-size: 14px;
+    }
+
+    .signal-status {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .status-word {
+      color: var(--mint);
+      font-weight: 800;
+    }
+
+    .section {
+      padding: 86px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section.light {
+      color: var(--paper-ink);
+      background:
+        linear-gradient(rgba(23, 34, 30, 0.045) 1px, transparent 1px) 0 0 / 100% 34px,
+        var(--paper);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 50px;
+      align-items: start;
+      margin-bottom: 50px;
+    }
+
+    .section-number {
+      color: var(--mint);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+
+    .light .section-number { color: #217960; }
+
+    h2 {
+      margin-bottom: 14px;
+      font-family: var(--serif);
+      font-size: clamp(34px, 4.4vw, 62px);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+    }
+
+    .section-intro {
+      max-width: 760px;
+      color: var(--ink-soft);
+      font-size: 16px;
+    }
+
+    .light .section-intro { color: #56645e; }
+
+    .conclusion-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .conclusion {
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .conclusion:nth-child(2) { transform: translateY(20px); }
+    .conclusion:nth-child(3) { transform: translateY(-12px); }
+    .conclusion:nth-child(4) { transform: translateY(8px); }
+
+    .conclusion-kicker {
+      margin-bottom: 28px;
+      color: var(--amber);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .conclusion h3 {
+      margin-bottom: 12px;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .conclusion p {
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .evidence {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: #8fa097;
+      font-size: 11px;
+    }
+
+    .confidence {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .confidence::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      content: "";
+      background: currentColor;
+    }
+    .high { color: var(--mint); }
+    .medium { color: var(--amber); }
+    .low { color: var(--red); }
+
+    .metric-layout {
+      display: grid;
+      grid-template-columns: minmax(300px, 0.72fr) minmax(0, 1.28fr);
+      gap: 44px;
+      align-items: stretch;
+    }
+
+    .metric-definition {
+      padding: 34px;
+      border: 1px solid rgba(23, 34, 30, 0.22);
+      background: #17221e;
+      color: #fff;
+      box-shadow: 12px 12px 0 #d6cdbd;
+    }
+
+    .metric-definition .label {
+      margin-bottom: 24px;
+      color: var(--mint);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+    }
+
+    .metric-definition h3 {
+      margin-bottom: 20px;
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .formula {
+      margin: 28px 0;
+      padding: 18px;
+      border-left: 3px solid var(--amber);
+      color: #d8e2dc;
+      background: rgba(255, 255, 255, 0.05);
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .metric-definition p {
+      color: #b7c5be;
+      font-size: 14px;
+    }
+
+    .proxy-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .proxy {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 18px;
+      align-items: center;
+      padding: 20px 22px;
+      border: 1px solid rgba(23, 34, 30, 0.16);
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .proxy-rank {
+      color: #217960;
+      font-family: var(--serif);
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .proxy strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 14px;
+    }
+
+    .proxy span {
+      color: #64726c;
+      font-size: 12px;
+    }
+
+    .cycle-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .cycle-card {
+      position: relative;
+      min-height: 420px;
+      padding: 25px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(15, 25, 21, 0.9);
+    }
+
+    .cycle-card::after {
+      position: absolute;
+      right: -42px;
+      bottom: -42px;
+      width: 130px;
+      height: 130px;
+      border: 22px solid rgba(104, 214, 176, 0.035);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .cycle-index {
+      margin-bottom: 32px;
+      color: var(--mint);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .cycle-card h3 {
+      margin-bottom: 8px;
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    .stage {
+      display: inline-block;
+      margin-bottom: 26px;
+      padding: 5px 8px;
+      color: #0b1411;
+      background: var(--mint);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .cycle-card:nth-child(2) .stage { background: var(--amber); }
+    .cycle-card:nth-child(3) .stage { background: var(--blue); }
+    .cycle-card:nth-child(4) .stage { background: #c9d786; }
+
+    .big-number {
+      margin-bottom: 4px;
+      font-family: var(--serif);
+      font-size: 44px;
+      line-height: 1;
+    }
+
+    .big-number small {
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    .number-caption {
+      min-height: 42px;
+      margin-bottom: 22px;
+      color: var(--ink-soft);
+      font-size: 11px;
+    }
+
+    .mini-list {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 10px;
+    }
+
+    .mini-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: #aab8b1;
+      font-size: 12px;
+    }
+
+    .mini-row strong {
+      color: var(--ink);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .chart {
+      padding: 28px;
+      border: 1px solid rgba(23, 34, 30, 0.18);
+      background: rgba(255, 255, 255, 0.68);
+    }
+
+    .chart h3 {
+      margin-bottom: 4px;
+      font-family: var(--serif);
+      font-size: 25px;
+    }
+
+    .chart-subtitle {
+      margin-bottom: 25px;
+      color: #65716c;
+      font-size: 11px;
+    }
+
+    .bar-list {
+      display: grid;
+      gap: 15px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 58px;
+      gap: 12px;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .bar-track {
+      height: 9px;
+      overflow: hidden;
+      background: rgba(23, 34, 30, 0.1);
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #19644f, #62cba7);
+      transform-origin: left;
+      animation: reveal 900ms ease both;
+    }
+
+    .bar-row:nth-child(even) .bar-fill {
+      background: linear-gradient(90deg, #a56719, #eeb360);
+    }
+
+    .bar-value {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .chart-note {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(23, 34, 30, 0.14);
+      color: #66736d;
+      font-size: 11px;
+    }
+
+    .gpu-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .gpu-card {
+      min-height: 190px;
+      padding: 24px;
+      border: 1px solid rgba(23, 34, 30, 0.18);
+      color: var(--paper-ink);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .gpu-label {
+      margin-bottom: 22px;
+      color: #217960;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .gpu-value {
+      margin-bottom: 8px;
+      font-family: var(--serif);
+      font-size: clamp(34px, 4.8vw, 62px);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+
+    .gpu-card p {
+      color: #627069;
+      font-size: 12px;
+    }
+
+    .gpu-table {
+      display: grid;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .gpu-row {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 110px 120px;
+      gap: 12px;
+      align-items: center;
+      padding: 13px 15px;
+      border: 1px solid rgba(23, 34, 30, 0.13);
+      color: #2f3c36;
+      background: rgba(255, 255, 255, 0.56);
+      font-size: 12px;
+    }
+
+    .gpu-row.header {
+      color: #66736d;
+      background: transparent;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .gpu-row strong {
+      color: #14211c;
+      font-weight: 800;
+    }
+
+    .bottleneck-layout {
+      display: grid;
+      grid-template-columns: 0.84fr 1.16fr;
+      gap: 22px;
+    }
+
+    .alert-dashboard {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .alert-card {
+      min-height: 190px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .alert-card h3 {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .alert-state {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 5px 8px;
+      color: #07120e;
+      background: var(--mint);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .alert-state.gray {
+      color: var(--ink);
+      background: #66736d;
+    }
+
+    .alert-card p {
+      margin-bottom: 12px;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .alert-card small {
+      color: #718079;
+      font-family: var(--mono);
+      font-size: 10px;
+    }
+
+    .bottleneck-map {
+      padding: 32px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .bottleneck-map h3,
+    .reversal h3 {
+      margin-bottom: 24px;
+      font-family: var(--serif);
+      font-size: 28px;
+    }
+
+    .flow {
+      display: grid;
+      gap: 10px;
+    }
+
+    .flow-step {
+      display: grid;
+      grid-template-columns: 14px 1fr auto;
+      gap: 13px;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .flow-dot {
+      width: 10px;
+      height: 10px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+    }
+
+    .flow-step:nth-child(1) { color: var(--mint); }
+    .flow-step:nth-child(2) { color: var(--blue); }
+    .flow-step:nth-child(3) { color: var(--amber); }
+    .flow-step:nth-child(4) { color: var(--red); }
+
+    .flow-step span:nth-child(2) { color: var(--ink); }
+    .flow-step strong {
+      font-family: var(--mono);
+      font-size: 10px;
+    }
+
+    .reversal {
+      padding: 32px;
+      color: var(--paper-ink);
+      background: var(--paper);
+    }
+
+    .reversal-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .reversal-item {
+      min-height: 132px;
+      padding: 18px;
+      border: 1px solid rgba(23, 34, 30, 0.16);
+      background: rgba(255, 255, 255, 0.52);
+    }
+
+    .reversal-item strong {
+      display: block;
+      margin-bottom: 7px;
+      color: #9b4d24;
+      font-size: 13px;
+    }
+
+    .reversal-item span {
+      color: #617069;
+      font-size: 12px;
+    }
+
+    .source-layout {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 40px;
+    }
+
+    .method-card {
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: rgba(15, 25, 21, 0.88);
+    }
+
+    .method-card h3 {
+      font-family: var(--serif);
+      font-size: 25px;
+    }
+
+    .method-card p,
+    .method-card li {
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .method-card ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .source-link {
+      display: grid;
+      grid-template-columns: 92px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      color: #b8c4be;
+      background: rgba(15, 25, 21, 0.6);
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    .source-link:hover,
+    .source-link:focus-visible {
+      border-color: rgba(104, 214, 176, 0.55);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .source-date {
+      color: var(--ink-soft);
+      font-family: var(--mono);
+      font-size: 10px;
+    }
+
+    .source-arrow { color: var(--mint); }
+
+    .footer {
+      padding: 38px 0 54px;
+      color: var(--ink-soft);
+      font-size: 11px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .canonical-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .canonical-links a {
+      color: var(--mint);
+      text-decoration: none;
+    }
+
+    @keyframes reveal {
+      from { transform: scaleX(0); opacity: 0.4; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .section-head,
+      .metric-layout,
+      .bottleneck-layout,
+      .source-layout {
+        grid-template-columns: 1fr;
+      }
+      .hero { min-height: auto; }
+      .signal-panel { max-width: 620px; }
+      .conclusion-grid,
+      .cycle-grid,
+      .gpu-summary,
+      .alert-dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .conclusion { transform: none !important; }
+    }
+
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 24px, 1320px); }
+      .topnav a { display: none; }
+      .hero { padding: 72px 0 54px; }
+      h1 { font-size: 52px; }
+      .section { padding: 64px 0; }
+      .conclusion-grid,
+      .cycle-grid,
+      .chart-grid,
+      .gpu-summary,
+      .alert-dashboard,
+      .reversal-list { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 98px 1fr 52px; }
+      .gpu-row { grid-template-columns: 1fr; }
+      .source-link { grid-template-columns: 1fr auto; }
+      .source-date { grid-column: 1 / -1; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media print {
+      :root { color-scheme: light; }
+      body { color: #111; background: #fff; }
+      body::before, .topbar, .print-button { display: none !important; }
+      .hero, .section, .section.light {
+        min-height: auto;
+        padding: 28px 0;
+        color: #111;
+        background: #fff;
+        border-color: #bbb;
+      }
+      .hero::after, .cycle-card::after { display: none; }
+      .hero-lead, .section-intro, .conclusion p, .evidence,
+      .number-caption, .mini-row, .method-card p, .method-card li {
+        color: #444;
+      }
+      .signal-panel, .conclusion, .cycle-card, .bottleneck-map, .method-card {
+        color: #111;
+        background: #fff;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .mini-row strong, .flow-step span:nth-child(2) { color: #111; }
+      .conclusion-grid, .cycle-grid, .gpu-summary, .alert-dashboard { grid-template-columns: repeat(2, 1fr); }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand"><span class="pulse" aria-hidden="true"></span>AI CYCLE / 研究监测</div>
+      <nav class="topnav" aria-label="报告导航">
+        <a href="#view">结论</a>
+        <a href="#metric">需求指标</a>
+        <a href="#cycle">周期仪表盘</a>
+        <a href="#evidence">趋势证据</a>
+        <a href="#gpu">GPU集群</a>
+        <a href="#risk">风险</a>
+        <a href="#sources">来源</a>
+        <button class="print-button" type="button" onclick="window.print()">打印 / PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="report-title">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow">Demand → Compute → Silicon → Power</div>
+          <h1 id="report-title">AI 周期<br>研究报告</h1>
+          <p class="hero-lead">从终端付费需求出发，沿资本开支、GPU 集群、半导体供给与电力机房交付向下验证：当前仍处扩张中段。公开可核验来源显示当前物理 GPU 披露下限已达 80 万块，GPU/H100e 等效披露下限约 115 万；与此同时，OpenAI/NVIDIA 与 OpenAI/Broadcom 均形成 10GW 级远期部署基线，Meta/Reliance 又新增 168MW 印度 AI 机房租赁基线，说明交付链更像在扩大和拉长兑现周期，而不是先看到广泛撤单。</p>
+          <div class="meta-row">
+            <span class="meta"><strong>报告日期</strong> 2026-06-29</span>
+            <span class="meta"><strong>数据截止</strong> 2026-06-29 10:26</span>
+            <span class="meta"><strong>时区</strong> Asia/Shanghai</span>
+            <span class="meta"><strong>范围</strong> 全球厂商披露 + 美国企业估算</span>
+          </div>
+        </div>
+
+        <aside class="signal-panel" aria-label="当前周期信号">
+          <div class="signal-label">Current cycle signal</div>
+          <div class="signal-value">扩张中段 <span>/ 产能追赶</span></div>
+          <p class="signal-copy">需求、算力采购、GPU 集群、芯片设备和机房交付仍同时扩张。现阶段更像瓶颈迁移，而不是需求回落：约束正从 HBM 与封装延伸至电力、并网、施工劳动力、合同兑现、融资和 GPU 利用率。</p>
+          <div class="signal-status">
+            <span>总体证据置信度</span>
+            <span class="status-word">中高</span>
+            <span>四类反转预警</span>
+            <span class="status-word">3 green / 1 gray</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="view">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-number">01 / EXECUTIVE VIEW</div>
+          <div>
+            <h2>周期仍强，回报尚待验证</h2>
+            <p class="section-intro">五组证据同时指向扩张，但它们并不等价。终端收入决定长期需求，资本开支反映供给建设意愿，GPU 集群规模验证算力上线，芯片设备和机房订单揭示交付速度与瓶颈位置。</p>
+          </div>
+        </div>
+
+        <div class="conclusion-grid">
+          <article class="conclusion">
+            <div class="conclusion-kicker">TERMINAL DEMAND</div>
+            <h3>付费需求已跨过规模验证</h3>
+            <p>OpenAI、Anthropic、Microsoft 和 Alphabet 均披露收入、付费席位或 API 使用量快速增长；本轮新增 Codex 500 万+周活和 Samsung 大型企业部署，需求不再只能由免费用户数证明。</p>
+            <div class="evidence">
+              OpenAI 月收入约 20 亿美元；Microsoft AI ARR 超过 370 亿美元；Google 客户直接 API 用量达每分钟 160 亿 tokens；OpenAI 披露 Codex weekly active users 超过 500 万。
+              <div class="confidence high">置信度：高（公司披露）</div>
+            </div>
+          </article>
+
+          <article class="conclusion">
+            <div class="conclusion-kicker">CAPITAL INTENSITY</div>
+            <h3>基础设施投入继续前置</h3>
+            <p>Microsoft、Alphabet、Meta 与 Amazon 2026 年一季度资产采购代理值同比均显著增长，Oracle 官方 FY2026 Q4 披露进一步确认实际 capex、RPO 和 FY2027 融资需求仍在抬升。</p>
+            <div class="evidence">
+              四家公司 Q1 合计约 1,297.5 亿美元，同比增长约 80.45%；Oracle 官方披露对应 FY2026 capex 约 557 亿美元、RPO 6380 亿美元、FY2027 外部融资计划约 400 亿美元。FY2027 gross capex 最高约 950 亿美元仍主要来自二手交叉转述。
+              <div class="confidence medium">置信度：中高（Q1 指标与 Oracle 实际值高；FY2027 gross capex 上限仍为中等置信度）</div>
+            </div>
+          </article>
+
+          <article class="conclusion">
+            <div class="conclusion-kicker">SUPPLY RESPONSE</div>
+            <h3>GPU 集群进入百万级披露口径</h3>
+            <p>公开来源可核验的当前物理 GPU 下限为 80 万块；若采用披露的 GPU/H100e 等效口径，当前下限约 115 万。本轮新增 OpenAI/NVIDIA 与 OpenAI/Broadcom 两条 10GW 级远期部署基线。</p>
+            <div class="evidence">
+              xAI 200,000 H100；CoreWeave 超过 250,000 GPU；Meta 350,000 H100 / 600,000 H100 等效；Tesla Cortex 1 超过 100,000 H100e；OpenAI 自研/合作加速器路线从 2026 年开始验证。
+              <div class="confidence medium">置信度：中高（公司披露；Meta 为管理层目标，Tesla 为等效口径）</div>
+            </div>
+          </article>
+
+          <article class="conclusion">
+            <div class="conclusion-kicker">PHYSICAL DELIVERY</div>
+            <h3>交付瓶颈尚未转成取消</h3>
+            <p>电力设备、冷却、承包商和数据中心运营商的订单与 backlog 普遍快于收入，项目需求已延伸至 2027 至 2028 年；Meta/Reliance 168MW Jamnagar 租赁进一步补充了海外 AI 机房扩张基线。</p>
+            <div class="evidence">
+              Eaton 电气 book-to-bill 1.2；Digital Realty 已签约未起租 backlog 平均延迟 19 个月；Applied Digital 新增 300MW Polaris Forge 3 租约后总已签约 critical IT load 超过 1.2GW；Meta/Reliance 168MW 为中等置信度行业报道。
+              <div class="confidence high">置信度：高（官方披露）；Meta/Reliance 为中等</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="conclusion-grid" style="margin-top:24px">
+          <article class="conclusion">
+            <div class="conclusion-kicker">VERIFIED FACTS</div>
+            <h3>已验证事实</h3>
+            <p>终端付费需求、Q1 capex 代理值、GPU 集群规模、HBM/封装扩产以及交付链订单/backlog 仍同步扩张。截至 2026-06-29，本轮未出现新的高质量广泛见顶信号，增量主要是 OpenAI agentic usage、OpenAI 自研加速器路线图和 Meta/Reliance 机房租赁基线。</p>
+            <div class="evidence">主要依据：OpenAI、Anthropic、Microsoft、Alphabet、NVIDIA、Micron、TSMC、Eaton、Digital Realty、Applied Digital、Meta/Reliance 等披露或行业报道。<div class="confidence high">置信度：高；Meta/Reliance 为中等</div></div>
+          </article>
+
+          <article class="conclusion">
+            <div class="conclusion-kicker">REASONABLE INFERENCE</div>
+            <h3>合理推断</h3>
+            <p>Oracle 官方确认、Applied Digital 1.2GW+ 已签约容量、百万级 GPU/H100e 披露下限、OpenAI 两条 10GW 路线图和 Meta/Reliance 168MW 租赁共同强化了“基础设施仍在前置投入”的判断，当前更像瓶颈从芯片迁移到电力、施工、融资、合同执行和 GPU 利用率，而非需求侧突然回落。</p>
+            <div class="evidence">依据：需求、capex、GPU、供给和交付五层并未出现同步走弱，新增 10GW 与 168MW 都是扩张/部署基线，未伴随租赁释放、取消或需求驱动延期。<div class="confidence medium">置信度：中</div></div>
+          </article>
+
+          <article class="conclusion">
+            <div class="conclusion-kicker">UNCERTAINTIES</div>
+            <h3>不确定项</h3>
+            <p>Oracle FY2027 gross capex 最高约 950 亿美元和净资本开支约 700 亿美元仍主要依赖可信媒体转述；book-to-bill 与 pipeline 的行业直接可比覆盖也仍不完整，OpenAI 10GW 路线图和 Meta/Reliance 168MW 租赁仍需实际投产、送电和起租验证。</p>
+            <div class="evidence">因此，官方已确认的 Oracle FY2026 capex、RPO、FY2027 融资计划、Applied Digital 已签约容量、OpenAI/NVIDIA 投资意向和 OpenAI/Broadcom 路线图可作为事实；pipeline 滑坡和全球 GPU 存量判断继续保留中低置信度。<div class="confidence medium">置信度：中</div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" id="metric">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-number">02 / PRIMARY DEMAND METRIC</div>
+          <div>
+            <h2>只选一个指标：收入增速</h2>
+            <p class="section-intro">单一指标应尽量同时包含客户数量、使用深度、价格与续费意愿。AI 应用与 API 收入同比增速比免费用户、席位、tokens 或 capex 更接近可变现终端需求。</p>
+          </div>
+        </div>
+
+        <div class="metric-layout">
+          <article class="metric-definition">
+            <div class="label">CANONICAL INDICATOR</div>
+            <h3>AI 应用与 API 收入同比增速</h3>
+            <div class="formula">本期 AI 应用/API 收入 ÷ 上年同期收入 − 1</div>
+            <p>纳入订阅、企业软件、API 与用量 credits；排除硬件销售、数据中心建设和云厂商资本开支。应同时记录价格变化，避免降价掩盖真实使用增长。</p>
+            <div class="confidence medium">当前跨公司可比性：中</div>
+          </article>
+
+          <div class="proxy-stack" aria-label="需求指标代理顺序">
+            <div class="proxy">
+              <div class="proxy-rank">01</div>
+              <div><strong>付费月活 × 单用户使用量</strong><span>收入缺失时的首选代理，兼顾客户覆盖与使用深度。</span></div>
+            </div>
+            <div class="proxy">
+              <div class="proxy-rank">02</div>
+              <div><strong>付费席位增速 + 活跃率</strong><span>避免将已售未部署席位误判为已实现需求。</span></div>
+            </div>
+            <div class="proxy">
+              <div class="proxy-rank">03</div>
+              <div><strong>API tokens / queries 增速 + 单价</strong><span>用量必须与价格一起观察，才能推断收入贡献。</span></div>
+            </div>
+            <div class="proxy">
+              <div class="proxy-rank">04</div>
+              <div><strong>续费、扩容、大客户与 RPO</strong><span>用于判断试点是否转入生产并形成预算黏性。</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cycle">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-number">03 / FOUR-LAYER DASHBOARD</div>
+          <div>
+            <h2>四层证据链</h2>
+            <p class="section-intro">以下数值用于描述各层状态，不应跨卡片直接相加。厂商 ARR、PP&amp;E、设备收入与 backlog 分属不同期间和会计口径。</p>
+          </div>
+        </div>
+
+        <div class="cycle-grid">
+          <article class="cycle-card">
+            <div class="cycle-index">LAYER 01</div>
+            <h3>终端需求</h3>
+            <div class="stage">商业化加速</div>
+            <div class="big-number">+123% <small>YoY</small></div>
+            <div class="number-caption">Microsoft AI 业务年化收入增速，公司披露口径包含基础设施与应用。</div>
+            <div class="mini-list">
+              <div class="mini-row"><span>OpenAI 月收入</span><strong>USD 2bn</strong></div>
+              <div class="mini-row"><span>Codex weekly active</span><strong>&gt;5mn</strong></div>
+              <div class="mini-row"><span>Anthropic run-rate</span><strong>USD 47bn</strong></div>
+              <div class="mini-row"><span>M365 Copilot 席位</span><strong>&gt;20mn</strong></div>
+              <div class="mini-row"><span>Gemini 付费月活</span><strong>+40% QoQ</strong></div>
+            </div>
+          </article>
+
+          <article class="cycle-card">
+            <div class="cycle-index">LAYER 02</div>
+            <h3>资本开支</h3>
+            <div class="stage">激进扩张</div>
+            <div class="big-number">+80.45% <small>YoY</small></div>
+            <div class="number-caption">Microsoft、Meta、Alphabet、Amazon 2026 Q1 资产采购代理值合计增速。</div>
+            <div class="mini-list">
+              <div class="mini-row"><span>Microsoft 2026 指引</span><strong>USD 190bn</strong></div>
+              <div class="mini-row"><span>Alphabet 中位数</span><strong>USD 185bn</strong></div>
+              <div class="mini-row"><span>Meta 中位数</span><strong>USD 135bn</strong></div>
+              <div class="mini-row"><span>Oracle FY2026 capex</span><strong>约 USD 55.7bn</strong></div>
+              <div class="mini-row"><span>Oracle FY2027 financing</span><strong>约 USD 40bn</strong></div>
+              <div class="mini-row"><span>OpenAI/NVIDIA intent</span><strong>up to USD 100bn</strong></div>
+            </div>
+          </article>
+
+          <article class="cycle-card">
+            <div class="cycle-index">LAYER 03</div>
+            <h3>半导体供给</h3>
+            <div class="stage">加速追赶</div>
+            <div class="big-number">USD 75.2bn</div>
+            <div class="number-caption">NVIDIA FY2027 Q1 数据中心收入，同比增长 92%，代表出货吞吐而非物理产能。</div>
+            <div class="mini-list">
+              <div class="mini-row"><span>TSMC 2026 capex</span><strong>USD 52–56bn</strong></div>
+              <div class="mini-row"><span>HBM 晶圆投入占比</span><strong>约 22%</strong></div>
+              <div class="mini-row"><span>CoWoS/SoIC 增速估计</span><strong>&gt;80%/年</strong></div>
+              <div class="mini-row"><span>OpenAI custom AI accelerators</span><strong>10GW target</strong></div>
+              <div class="mini-row"><span>高压变压器交期</span><strong>&gt;36 月</strong></div>
+            </div>
+          </article>
+
+          <article class="cycle-card">
+            <div class="cycle-index">LAYER 04</div>
+            <h3>电力与交付</h3>
+            <div class="stage">订单领先收入</div>
+            <div class="big-number">1.2 <small>book-to-bill</small></div>
+            <div class="number-caption">Eaton Electrical 指标高于 1，订单仍快于交付确认。</div>
+            <div class="mini-list">
+              <div class="mini-row"><span>Comfort backlog</span><strong>+80.7%</strong></div>
+              <div class="mini-row"><span>Sterling backlog</span><strong>+78%</strong></div>
+              <div class="mini-row"><span>Quanta backlog</span><strong>+37.4%</strong></div>
+              <div class="mini-row"><span>Digital Realty 延迟</span><strong>19 月</strong></div>
+              <div class="mini-row"><span>Meta/Reliance Jamnagar</span><strong>168MW</strong></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" id="evidence">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-number">04 / TREND EVIDENCE</div>
+          <div>
+            <h2>扩张强度仍然广泛</h2>
+            <p class="section-intro">图表仅在同一组内进行方向性比较。资产采购口径并非完全一致，交付企业指标也分别包含 backlog、bookings 和 RPO。</p>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <article class="chart">
+            <h3>2026 Q1 资产采购代理值增速</h3>
+            <p class="chart-subtitle">同比，百分比；Amazon 为 productive assets，其余主要为 PP&amp;E</p>
+            <div class="bar-list">
+              <div class="bar-row"><span>Alphabet</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-value">107.4%</span></div>
+              <div class="bar-row"><span>Microsoft</span><div class="bar-track"><div class="bar-fill" style="width:78.6%"></div></div><span class="bar-value">84.4%</span></div>
+              <div class="bar-row"><span>Amazon</span><div class="bar-track"><div class="bar-fill" style="width:71.4%"></div></div><span class="bar-value">76.7%</span></div>
+              <div class="bar-row"><span>Meta</span><div class="bar-track"><div class="bar-fill" style="width:43.6%"></div></div><span class="bar-value">46.8%</span></div>
+            </div>
+            <div class="chart-note">来源：各公司 2026 Q1 监管文件。置信度：指标高；AI 专项归因与公司间可比性中。</div>
+          </article>
+
+          <article class="chart">
+            <h3>交付链前瞻指标增速</h3>
+            <p class="chart-subtitle">同比，百分比；混合展示 backlog、bookings 或 RPO，仅比较扩张方向</p>
+            <div class="bar-list">
+              <div class="bar-row"><span>Comfort backlog</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-value">80.7%</span></div>
+              <div class="bar-row"><span>Sterling backlog</span><div class="bar-track"><div class="bar-fill" style="width:96.7%"></div></div><span class="bar-value">78.0%</span></div>
+              <div class="bar-row"><span>Eaton backlog</span><div class="bar-track"><div class="bar-fill" style="width:59.5%"></div></div><span class="bar-value">48.0%</span></div>
+              <div class="bar-row"><span>Quanta backlog</span><div class="bar-track"><div class="bar-fill" style="width:46.3%"></div></div><span class="bar-value">37.4%</span></div>
+              <div class="bar-row"><span>EMCOR RPO</span><div class="bar-track"><div class="bar-fill" style="width:40.8%"></div></div><span class="bar-value">32.9%</span></div>
+              <div class="bar-row"><span>Trane bookings</span><div class="bar-track"><div class="bar-fill" style="width:33.5%"></div></div><span class="bar-value">27.0%</span></div>
+            </div>
+            <div class="chart-note">来源：公司最新季度财报。置信度：高；指标定义不同，不应计算均值或排名。</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" id="gpu">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-number">05 / GPU CLUSTER SCALE</div>
+          <div>
+            <h2>公开披露下限已到百万级</h2>
+            <p class="section-intro">GPU 集群规模必须分清“当前物理 GPU”“当前 GPU/H100e 等效算力”“未来 GPU pipeline”和“GW 级自研/合作加速器路线”。下列总数是有据可循的公开披露下限，不代表全球真实存量；未披露 fleet 的 hyperscaler、模型公司、中国互联网公司和主权 AI 项目会使真实规模显著更高。</p>
+          </div>
+        </div>
+
+        <div class="gpu-summary">
+          <article class="gpu-card">
+            <div class="gpu-label">Current physical lower bound</div>
+            <div class="gpu-value">&gt;=80万</div>
+            <p>xAI 200,000 H100、CoreWeave 250,000+ GPU、Meta 350,000 H100 目标。只计物理 GPU 披露，未纳入 H100e 等效口径。</p>
+          </article>
+          <article class="gpu-card">
+            <div class="gpu-label">Current disclosed GPU / H100e</div>
+            <div class="gpu-value">&gt;=115万</div>
+            <p>用 Meta 600,000 H100 等效替代其 350,000 H100，并加入 Tesla Cortex 1 &gt;100,000 H100e。适合看算力供给强度，不适合作为物理 GPU 颗数。</p>
+          </article>
+          <article class="gpu-card">
+            <div class="gpu-label">Current + forward pipeline</div>
+            <div class="gpu-value">&gt;=311.6万</div>
+            <p>加入 Tesla Cortex 2、AWS 未来 100 万+ NVIDIA GPU、Oracle up to 800,000 GPU 和 Together 36,000 GB200 后的披露 pipeline 下限；AWS mixed AI chips 不计入。</p>
+          </article>
+        </div>
+
+        <div class="chart">
+          <h3>主要可核验集群与 fleet</h3>
+          <p class="chart-subtitle">只展示规模证据，不代表全部市场；计入口径详见 gpu-clusters.csv</p>
+          <div class="gpu-table">
+            <div class="gpu-row header"><span>实体</span><span>口径</span><span>规模</span><span>处理</span></div>
+            <div class="gpu-row"><strong>xAI Colossus</strong><span>单一训练集群，NVIDIA H100</span><span>200,000</span><span>当前物理</span></div>
+            <div class="gpu-row"><strong>CoreWeave</strong><span>32 个 active data centers，SEC S-1</span><span>250,000+</span><span>当前物理</span></div>
+            <div class="gpu-row"><strong>Meta</strong><span>2024 年底目标，H100 / H100 等效</span><span>350,000 / 600,000</span><span>当前目标</span></div>
+            <div class="gpu-row"><strong>Tesla Cortex 1</strong><span>Texas AI training compute，production</span><span>&gt;100,000 H100e</span><span>当前等效</span></div>
+            <div class="gpu-row"><strong>AWS</strong><span>2026 年起部署 NVIDIA GPU；另有 mixed AI chips</span><span>1,000,000+</span><span>forward</span></div>
+            <div class="gpu-row"><strong>Oracle OCI</strong><span>Zettascale10 初始目标上限</span><span>up to 800,000</span><span>forward</span></div>
+            <div class="gpu-row"><strong>Together AI / Hypertec</strong><span>GB200 NVL72 cluster</span><span>36,000</span><span>forward / 待投产复核</span></div>
+            <div class="gpu-row"><strong>OpenAI / NVIDIA</strong><span>至少 10GW NVIDIA systems，首个 1GW 目标 H2 2026</span><span>10GW</span><span>forward / 不计入 GPU 颗数</span></div>
+            <div class="gpu-row"><strong>OpenAI / Broadcom</strong><span>OpenAI-designed AI accelerators，2026 H2 至 2029</span><span>10GW</span><span>forward / 自研加速器</span></div>
+          </div>
+          <div class="chart-note">增速样本：CoreWeave GPU fleet 从 2022 年 17,000+ 到 2023 年 53,000+，再到 2024 年 250,000+；按下限计算，2023 年至少 +211.8%，2024 年至少 +371.7%，两年累计至少 +1,370.6%。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="risk">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-number">06 / BOTTLENECKS &amp; REVERSAL</div>
+          <div>
+            <h2>关键不是“有没有需求”，而是回报和交付</h2>
+            <p class="section-intro">截至 2026-06-29，四类领先反转信号均未触发 yellow 或 red；book-to-bill、backlog/RPO 与租赁为 green，pipeline 滑坡因缺少足够历史承诺节点而为 gray。OpenAI 两条 10GW 远期部署线与 Meta/Reliance 168MW 租赁都强化了“继续扩张而非突然反转”的判断，但真正需要盯住的仍是利用率、租赁价格、客户释放容量与需求驱动延期。</p>
+          </div>
+        </div>
+
+        <div class="alert-dashboard" aria-label="反转预警仪表盘">
+          <article class="alert-card">
+            <div class="alert-state">green / no signal</div>
+            <h3>Book-to-bill</h3>
+            <p>Eaton 电气最新值仍为 1.2；补查历史官方口径后，Vertiv Q4 2025 也在 2.9x。本轮 OpenAI 与 Meta 新事实不是订单/收入比率。单季低于 1 转 yellow，连续两季低于 1 转 red。</p>
+            <small>覆盖：行业局部｜置信度：高</small>
+          </article>
+          <article class="alert-card">
+            <div class="alert-state">green / no signal</div>
+            <h3>Backlog / RPO</h3>
+            <p>Oracle RPO 官方确认同比 +363% 且顺增 850 亿美元，EMCOR 和 Quanta 的前瞻指标也仍在扩张；OpenAI 10GW 路线和 Meta/Reliance 168MW 是部署/租赁基线，不是 backlog 减速证据。</p>
+            <small>覆盖：多公司、局部可比历史｜置信度：中高</small>
+          </article>
+          <article class="alert-card">
+            <div class="alert-state">green / no signal</div>
+            <h3>Leasing</h3>
+            <p>Equinix、Digital Realty、Applied Digital 和 Meta/Reliance 最新覆盖未显示租赁走弱；Meta/Reliance 168MW Jamnagar 属新增 lease baseline。下降至少 10%、连续下降或释放容量触发 alert。</p>
+            <small>覆盖：多公司、部分二级来源｜置信度：中高</small>
+          </article>
+          <article class="alert-card">
+            <div class="alert-state gray">gray / insufficient data</div>
+            <h3>Pipeline slippage</h3>
+            <p>OpenAI/NVIDIA 10GW、OpenAI/Broadcom 10GW、Jalapeno 2026 起部署和 Meta/Reliance 168MW 均形成未来交付基线；缺少承诺日期与实际投产日期对照，尚不能判断是否后移。</p>
+            <small>覆盖：多项目、缺少历史承诺｜置信度：中低</small>
+          </article>
+        </div>
+
+        <div class="bottleneck-layout">
+          <article class="bottleneck-map">
+            <h3>当前瓶颈迁移图</h3>
+            <div class="flow">
+              <div class="flow-step"><span class="flow-dot"></span><span>模型与应用需求</span><strong>已规模化</strong></div>
+              <div class="flow-step"><span class="flow-dot"></span><span>GPU 集群、HBM 与先进封装</span><strong>快速扩产</strong></div>
+              <div class="flow-step"><span class="flow-dot"></span><span>电力设备、冷却与并网</span><strong>交期偏长</strong></div>
+              <div class="flow-step"><span class="flow-dot"></span><span>施工劳动力、融资与按期交付</span><strong>新约束</strong></div>
+            </div>
+            <p class="chart-note">合理推断，置信度：中。依据包括 GPU/H100e 百万级披露下限、Micron 与 Samsung 的 HBM4 路线图进展、OpenAI/Broadcom 自研推理芯片、变压器超过 36 个月交期、Meta 劳动力培训投入、Meta/Reliance 168MW 租赁、Applied Digital 项目融资与 1.2GW+ 已签约容量，以及 Oracle 官方确认的高资本开支与融资计划。</p>
+          </article>
+
+          <article class="reversal">
+            <h3>预警分级与误报排除</h3>
+            <div class="reversal-list">
+              <div class="reversal-item"><strong>Green / no_signal</strong><span>最新可比数据未满足观察或告警条件。必须说明覆盖范围，不能用“没有新闻”代替检查。</span></div>
+              <div class="reversal-item"><strong>yellow / watch</strong><span>单期 book-to-bill 低于 1、backlog/RPO 明显减速、单期租赁下降，或供给与执行原因导致日期后移。</span></div>
+              <div class="reversal-item"><strong>red / alert</strong><span>连续两季 book-to-bill 低于 1；收入增长但 backlog/RPO 同比下降；租赁显著或连续下降；容量释放、取消或需求/融资原因延期。</span></div>
+              <div class="reversal-item"><strong>Gray / insufficient_data</strong><span>缺少可比期间、指标定义或可信来源时使用。数据不足不得写成 no_signal。</span></div>
+              <div class="reversal-item"><strong>Backlog 转化不等于走弱</strong><span>若 backlog 下降来自交付加快且新增订单仍强，应记录转化原因，不直接判定反转。</span></div>
+              <div class="reversal-item"><strong>远期交付不等于滑坡</strong><span>较长交付周期或新增融资需求只有在相对既有承诺后移、规模收缩或取消时才构成 pipeline 信号。</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-number">07 / METHOD &amp; SOURCES</div>
+          <div>
+            <h2>证据边界</h2>
+            <p class="section-intro">本报告由 Investment Analyst Agent 基于六张结构化数据表、倒序日报和来源账本生成，其中 gpu-clusters.csv 保存 GPU 集群规模口径，reversal-alerts.csv 保存每次运行的结构化预警状态。公司披露是主要证据，第三方估算只用于补充市场结构。</p>
+          </div>
+        </div>
+
+        <div class="source-layout">
+          <article class="method-card">
+            <h3>口径限制</h3>
+            <ul>
+              <li>Microsoft AI ARR 包含基础设施与应用，不能视为纯软件收入。</li>
+              <li>OpenAI 与 Anthropic run-rate 为公司披露，非审计 GAAP 收入。</li>
+              <li>Menlo 的 370 亿美元为美国企业市场估算，不能与全球厂商收入直接相加。</li>
+              <li>Q1 capex 代理值采用不同资产采购标签，方向可比强于绝对值可比。</li>
+              <li>Oracle FY2026 capex、RPO 与 FY2027 外部融资计划现已由官方业绩披露支持；FY2027 gross capex 上限与净资本开支仍主要来自电话会二手转述。</li>
+              <li>OpenAI/NVIDIA 最高 1000 亿美元为随 GW 部署逐步投资的战略意向，不是已发生 capex；OpenAI/Broadcom 10GW 是远期自研加速器部署目标。</li>
+              <li>GPU 集群总数是公开披露下限。当前物理 GPU、H100e 等效算力和未来 pipeline 必须分开，AWS mixed AI chips 不计入当前 GPU 存量。</li>
+              <li>席位 × 标价仅是低置信度参考，不是客户实际合同金额。</li>
+            </ul>
+            <div class="confidence medium">综合结论置信度：中高</div>
+          </article>
+
+          <div class="source-list" aria-label="关键来源">
+            <a class="source-link" href="https://openai.com/index/accelerating-the-next-phase-ai/"><span class="source-date">2026-03-31</span><span>OpenAI 月收入、企业收入占比与 API 用量</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://openai.com/index/samsung-electronics-chatgpt-codex-deployment/"><span class="source-date">2026-06-21</span><span>Codex 500 万+周活与 Samsung 企业部署</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://openai.com/index/openai-broadcom-jalapeno-inference-chip/"><span class="source-date">2026-06-24</span><span>OpenAI/Broadcom Jalapeno 推理加速器</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://openai.com/index/openai-nvidia-systems-partnership/"><span class="source-date">2025-09-22</span><span>OpenAI/NVIDIA 10GW 与最高 1000 亿美元投资意向</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration-to-deploy-10-gigawatts-of-openai-designed-ai-accelerators/"><span class="source-date">2025-10-13</span><span>OpenAI/Broadcom 10GW 自研加速器目标</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://www.datacenterdynamics.com/en/news/meta-inks-deal-for-168mw-of-data-center-space-at-new-reliance-industries-data-center-in-gujarat-india/"><span class="source-date">2026-06-10</span><span>Meta/Reliance 168MW Jamnagar AI data center</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://www.anthropic.com/news/series-h"><span class="source-date">2026-05-28</span><span>Anthropic 年化收入披露</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://www.microsoft.com/en-us/Investor/events/FY-2026/earnings-fy-2026-q3"><span class="source-date">2026-04-29</span><span>Microsoft AI ARR、Copilot 席位与资本开支</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://abc.xyz/investor/events/event-details/2026/2026-Q1-Earnings-Call-2026-nW8kCrBAKS/default.aspx"><span class="source-date">2026-04-29</span><span>Alphabet Gemini 付费月活与 API tokens</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2027/default.aspx"><span class="source-date">2026-05-20</span><span>NVIDIA 数据中心收入</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://pr.tsmc.com/japanese/news/3281"><span class="source-date">2026-01-15</span><span>TSMC 2026 资本预算</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://www.eaton.com/us/en-us/company/news-insights/news-releases/2026/eaton-reports-record-first-quarter-2026-results.html"><span class="source-date">2026-04-30</span><span>Eaton 订单、backlog 与 book-to-bill</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://investor.digitalrealty.com/news-releases/news-release-details/digital-realty-reports-first-quarter-2026-results"><span class="source-date">2026-04-23</span><span>Digital Realty 租赁与已签约未起租 backlog</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://s23.q4cdn.com/440135859/files/doc_earnings/2026/q4/earnings-result/4q26-pressrelease-final.pdf"><span class="source-date">2026-06-10</span><span>Oracle 官方 RPO、FY2026 capex 与 FY2027 融资</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://investors.micron.com/news-releases/news-release-details/micron-ships-hbm4-key-customers-power-next-gen-ai-platforms"><span class="source-date">2025-06-10</span><span>Micron HBM4 向关键客户出样</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://ir.applieddigital.com/news-events/press-releases/detail/152/applied-digital-reaches-significant-milestone-surpassing-1"><span class="source-date">2026-05-20</span><span>Applied Digital 1.2GW+ 已签约容量基线</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://ir.applieddigital.com/news-events/press-releases/detail/153/applied-digital-secures-revolving-credit-facility-of-up-to"><span class="source-date">2026-06-08</span><span>Applied Digital 循环信贷安排</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://x.ai/colossus"><span class="source-date">2026-06-18</span><span>xAI Colossus 200,000 H100 GPU 集群</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://www.sec.gov/Archives/edgar/data/1769628/000119312525044231/d899798ds1.htm"><span class="source-date">2025-03-03</span><span>CoreWeave SEC S-1：GPU fleet 与增速</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://www.instagram.com/reel/C2QARHJR1sZ/"><span class="source-date">2024-01-18</span><span>Meta 350,000 H100 / 600,000 H100 等效披露</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q1-2026-Update.pdf"><span class="source-date">2026-04-20</span><span>Tesla Cortex 1 与 Cortex 2 H100e 口径</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/"><span class="source-date">2025-12-09</span><span>美国企业生成式 AI 支出估算</span><span class="source-arrow">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div>研究支持，不构成投资建议。报告展示层更新于 2026-06-29。</div>
+      <div class="canonical-links">
+        <a href="AI%20Cycle.md">数据集说明</a>
+        <a href="AI%20Cycle%20Daily%20Notes.md">每日跟踪</a>
+        <a href="gpu-clusters.csv">GPU 集群数据</a>
+        <a href="reversal-alerts.csv">反转预警数据</a>
+        <a href="AI%20Cycle%20Source%20Ledger.md">来源账本</a>
+        <a href="AI%20Cycle%20Data%20Collection%20Requirements.md">采集规范</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
