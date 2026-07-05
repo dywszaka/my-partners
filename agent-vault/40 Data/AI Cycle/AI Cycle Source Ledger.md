@@ -7,7 +7,7 @@ type: source-ledger
 domain: data
 status: ongoing
 created: 2026-06-03
-updated: 2026-06-29
+updated: 2026-07-06
 agent: investment-analyst-agent
 tags:
   - source-ledger/ai-cycle
@@ -20,13 +20,29 @@ source_notes: []
 
 # AI 周期来源账本
 
-数据截止：2026-06-29 10:26，Asia/Shanghai。
+数据截止：2026-07-06 03:13，Asia/Shanghai。
 
 ## 来源可靠性规则
 
 - 高：原始监管文件、SEC XBRL/companyfacts、公司官方财报、投资者材料或交易所文件，且指标与结论直接对应。
 - 中：管理层官方评论或可信媒体报道，指标含义清晰，但无法直接从监管文件复核。
 - 低：来源访问受限、第三方估算、指标定义模糊，或推断依赖未披露假设。
+
+## 2026-07-06 新增来源
+
+| 来源 | 日期 | 链接 | 支持内容 | 置信度 |
+|---|---:|---|---|---|
+| Micron FQ3 2026 results | 2026-06-24 | https://investors.micron.com/news-releases/news-release-details/micron-technology-inc-reports-record-results-third-quarter | FQ3 2026 总收入、Cloud Memory 收入、Core Data Center 收入、净资本开支 | 高 |
+| Micron FQ3 2026 prepared remarks | 2026-06-24 | https://investors.micron.com/quarterly-results | 16 份 strategic customer agreements、RPO 超过 50 亿美元、HBM4 2026 年高量出货目标、供应紧张评论 | 高 |
+| Digital Realty purchase of Blackstone interests | 2026-06-29 | https://investor.digitalrealty.com/news-releases/news-release-details/digital-realty-announces-purchase-blackstone-interest-three | Northern Virginia 3 座 fully leased hyperscale data centers，288MW IT capacity，15 年租约，78 亿美元 100% portfolio value，2027/2028 稳定时间 | 高 |
+| Data Center Dynamics / Bloomberg: QTS Digital Gateway cancellation | 2026-07-03 | https://www.datacenterdynamics.com/en/news/qts-pulls-plug-on-prince-william-digital-gateway-data-center-project/ | QTS 撤回最终法律上诉并终止 Prince William Digital Gateway 项目；原因是 rezoning litigation / legal and community opposition | 中 |
+
+## 2026-07-06 访问与口径说明
+
+- 本轮自 2026-06-29 数据截止后继续检索新增披露，并回补了 2026-06-24 Micron 官方财报中此前未纳入的供应侧事实。
+- Micron 的 USD 7.1bn 是 memory producer 的 net capex，不是 hyperscaler capex；USD 5bn+ RPO 是 strategic customer agreements 下的剩余履约义务，不等同于全部 HBM backlog。
+- Digital Realty 的 USD 7.8bn 是 100% share portfolio value，包含 assumed debt 和 estimated remaining capex，不能与云厂商 PP&E 或客户合同金额相加。其 288MW 组合 fully leased，强化租赁需求仍强的证据。
+- QTS Digital Gateway 终止触发 `pipeline_slippage` 的项目取消规则，评级为 `red / alert`；但当前证据指向法律、社区反对和 rezoning 风险，不是 AI 客户需求走弱、融资失败或释放预留容量。
 
 ## 2026-06-03 使用的来源
 

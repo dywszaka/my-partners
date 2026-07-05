@@ -155,7 +155,7 @@ def validate_html(latest: str, latest_rows: list[dict[str, str]]) -> None:
         if marker not in lowered:
             fail(f"AI Cycle Research Report.html: missing {marker}")
     displayed = re.findall(
-        r'<div class="alert-state(?: gray)?">([^<]+)</div>',
+        r'<div class="alert-state(?: (?:gray|red))?">([^<]+)</div>',
         text,
     )
     expected = [

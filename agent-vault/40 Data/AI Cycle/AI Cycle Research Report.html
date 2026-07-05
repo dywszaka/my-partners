@@ -764,6 +764,11 @@
       background: #66736d;
     }
 
+    .alert-state.red {
+      color: #2a0808;
+      background: var(--red);
+    }
+
     .alert-card p {
       margin-bottom: 12px;
       color: var(--ink-soft);
@@ -1040,10 +1045,10 @@
         <div>
           <div class="eyebrow">Demand → Compute → Silicon → Power</div>
           <h1 id="report-title">AI 周期<br>研究报告</h1>
-          <p class="hero-lead">从终端付费需求出发，沿资本开支、GPU 集群、半导体供给与电力机房交付向下验证：当前仍处扩张中段。公开可核验来源显示当前物理 GPU 披露下限已达 80 万块，GPU/H100e 等效披露下限约 115 万；与此同时，OpenAI/NVIDIA 与 OpenAI/Broadcom 均形成 10GW 级远期部署基线，Meta/Reliance 又新增 168MW 印度 AI 机房租赁基线，说明交付链更像在扩大和拉长兑现周期，而不是先看到广泛撤单。</p>
+          <p class="hero-lead">从终端付费需求出发，沿资本开支、GPU 集群、半导体供给与电力机房交付向下验证：当前仍处扩张中段，但许可、诉讼和社区阻力已成为更明确的交付风险。公开可核验来源显示当前物理 GPU 披露下限已达 80 万块，GPU/H100e 等效披露下限约 115 万；Digital Realty 新增 288MW fully leased Northern Virginia 组合，而 QTS Digital Gateway 项目取消触发 pipeline 红色预警。</p>
           <div class="meta-row">
-            <span class="meta"><strong>报告日期</strong> 2026-06-29</span>
-            <span class="meta"><strong>数据截止</strong> 2026-06-29 10:26</span>
+            <span class="meta"><strong>报告日期</strong> 2026-07-06</span>
+            <span class="meta"><strong>数据截止</strong> 2026-07-06 03:13</span>
             <span class="meta"><strong>时区</strong> Asia/Shanghai</span>
             <span class="meta"><strong>范围</strong> 全球厂商披露 + 美国企业估算</span>
           </div>
@@ -1052,12 +1057,12 @@
         <aside class="signal-panel" aria-label="当前周期信号">
           <div class="signal-label">Current cycle signal</div>
           <div class="signal-value">扩张中段 <span>/ 产能追赶</span></div>
-          <p class="signal-copy">需求、算力采购、GPU 集群、芯片设备和机房交付仍同时扩张。现阶段更像瓶颈迁移，而不是需求回落：约束正从 HBM 与封装延伸至电力、并网、施工劳动力、合同兑现、融资和 GPU 利用率。</p>
+          <p class="signal-copy">需求、算力采购、GPU 集群、芯片设备和已租赁机房仍同时扩张。现阶段更像瓶颈迁移，而不是需求回落：约束正从 HBM 与封装延伸至电力、并网、许可诉讼、社区阻力、施工劳动力、合同兑现和 GPU 利用率。</p>
           <div class="signal-status">
             <span>总体证据置信度</span>
             <span class="status-word">中高</span>
             <span>四类反转预警</span>
-            <span class="status-word">3 green / 1 gray</span>
+            <span class="status-word">3 green / 1 red</span>
           </div>
         </aside>
       </div>
@@ -1106,11 +1111,11 @@
 
           <article class="conclusion">
             <div class="conclusion-kicker">PHYSICAL DELIVERY</div>
-            <h3>交付瓶颈尚未转成取消</h3>
-            <p>电力设备、冷却、承包商和数据中心运营商的订单与 backlog 普遍快于收入，项目需求已延伸至 2027 至 2028 年；Meta/Reliance 168MW Jamnagar 租赁进一步补充了海外 AI 机房扩张基线。</p>
+            <h3>交付瓶颈已出现项目取消</h3>
+            <p>电力设备、冷却、承包商和数据中心运营商的订单与 backlog 普遍快于收入，Digital Realty 288MW 组合 fully leased 强化需求证据；但 QTS Digital Gateway 终止说明许可、诉讼和社区阻力可直接取消 pipeline。</p>
             <div class="evidence">
-              Eaton 电气 book-to-bill 1.2；Digital Realty 已签约未起租 backlog 平均延迟 19 个月；Applied Digital 新增 300MW Polaris Forge 3 租约后总已签约 critical IT load 超过 1.2GW；Meta/Reliance 168MW 为中等置信度行业报道。
-              <div class="confidence high">置信度：高（官方披露）；Meta/Reliance 为中等</div>
+              Eaton 电气 book-to-bill 1.2；Digital Realty 288MW Northern Virginia 组合 fully leased、15 年租期；Applied Digital 已签约 critical IT load 超过 1.2GW；QTS Digital Gateway 取消为中等置信度二级来源。
+              <div class="confidence high">置信度：高（官方披露）；QTS 取消为中等</div>
             </div>
           </article>
         </div>
@@ -1119,22 +1124,22 @@
           <article class="conclusion">
             <div class="conclusion-kicker">VERIFIED FACTS</div>
             <h3>已验证事实</h3>
-            <p>终端付费需求、Q1 capex 代理值、GPU 集群规模、HBM/封装扩产以及交付链订单/backlog 仍同步扩张。截至 2026-06-29，本轮未出现新的高质量广泛见顶信号，增量主要是 OpenAI agentic usage、OpenAI 自研加速器路线图和 Meta/Reliance 机房租赁基线。</p>
-            <div class="evidence">主要依据：OpenAI、Anthropic、Microsoft、Alphabet、NVIDIA、Micron、TSMC、Eaton、Digital Realty、Applied Digital、Meta/Reliance 等披露或行业报道。<div class="confidence high">置信度：高；Meta/Reliance 为中等</div></div>
+            <p>终端付费需求、Q1 capex 代理值、GPU 集群规模、HBM/封装扩产以及已租赁机房需求仍同步扩张。截至 2026-07-06，本轮新增 Micron 数据中心 memory 收入与 SCA RPO、Digital Realty 288MW fully leased 组合，以及 QTS Digital Gateway 项目取消。</p>
+            <div class="evidence">主要依据：OpenAI、Anthropic、Microsoft、Alphabet、NVIDIA、Micron、TSMC、Eaton、Digital Realty、Applied Digital、Meta/Reliance、QTS/Digital Gateway 媒体报道等。<div class="confidence high">置信度：中高；QTS 取消为中等</div></div>
           </article>
 
           <article class="conclusion">
             <div class="conclusion-kicker">REASONABLE INFERENCE</div>
             <h3>合理推断</h3>
-            <p>Oracle 官方确认、Applied Digital 1.2GW+ 已签约容量、百万级 GPU/H100e 披露下限、OpenAI 两条 10GW 路线图和 Meta/Reliance 168MW 租赁共同强化了“基础设施仍在前置投入”的判断，当前更像瓶颈从芯片迁移到电力、施工、融资、合同执行和 GPU 利用率，而非需求侧突然回落。</p>
-            <div class="evidence">依据：需求、capex、GPU、供给和交付五层并未出现同步走弱，新增 10GW 与 168MW 都是扩张/部署基线，未伴随租赁释放、取消或需求驱动延期。<div class="confidence medium">置信度：中</div></div>
+            <p>Oracle 官方确认、Applied Digital 1.2GW+ 已签约容量、百万级 GPU/H100e 披露下限、OpenAI 两条 10GW 路线图、Micron HBM4 与 SCA RPO、Digital Realty 288MW fully leased 组合共同支持“基础设施仍在前置投入”。QTS 取消把瓶颈重心进一步推向许可、诉讼、并网和社区阻力。</p>
+            <div class="evidence">依据：需求、capex、GPU、供给和租赁五层并未同步走弱；pipeline 红色预警来自项目取消，但不是已确认需求侧撤单。<div class="confidence medium">置信度：中</div></div>
           </article>
 
           <article class="conclusion">
             <div class="conclusion-kicker">UNCERTAINTIES</div>
             <h3>不确定项</h3>
-            <p>Oracle FY2027 gross capex 最高约 950 亿美元和净资本开支约 700 亿美元仍主要依赖可信媒体转述；book-to-bill 与 pipeline 的行业直接可比覆盖也仍不完整，OpenAI 10GW 路线图和 Meta/Reliance 168MW 租赁仍需实际投产、送电和起租验证。</p>
-            <div class="evidence">因此，官方已确认的 Oracle FY2026 capex、RPO、FY2027 融资计划、Applied Digital 已签约容量、OpenAI/NVIDIA 投资意向和 OpenAI/Broadcom 路线图可作为事实；pipeline 滑坡和全球 GPU 存量判断继续保留中低置信度。<div class="confidence medium">置信度：中</div></div>
+            <p>Oracle FY2027 gross capex 最高约 950 亿美元和净资本开支约 700 亿美元仍主要依赖可信媒体转述；book-to-bill 的行业直接可比覆盖仍不完整；QTS 是否已有客户、替代 campus 或预租安排尚未从公司原始来源确认。</p>
+            <div class="evidence">因此，官方已确认的 Oracle FY2026 capex、RPO、FY2027 融资计划、Applied Digital 已签约容量、Micron SCA RPO、Digital Realty fully leased 组合可作为事实；QTS pipeline 影响范围保留中等置信度。<div class="confidence medium">置信度：中</div></div>
           </article>
         </div>
       </div>
@@ -1231,6 +1236,7 @@
             <div class="number-caption">NVIDIA FY2027 Q1 数据中心收入，同比增长 92%，代表出货吞吐而非物理产能。</div>
             <div class="mini-list">
               <div class="mini-row"><span>TSMC 2026 capex</span><strong>USD 52–56bn</strong></div>
+              <div class="mini-row"><span>Micron SCA RPO</span><strong>&gt;USD 5bn</strong></div>
               <div class="mini-row"><span>HBM 晶圆投入占比</span><strong>约 22%</strong></div>
               <div class="mini-row"><span>CoWoS/SoIC 增速估计</span><strong>&gt;80%/年</strong></div>
               <div class="mini-row"><span>OpenAI custom AI accelerators</span><strong>10GW target</strong></div>
@@ -1249,7 +1255,9 @@
               <div class="mini-row"><span>Sterling backlog</span><strong>+78%</strong></div>
               <div class="mini-row"><span>Quanta backlog</span><strong>+37.4%</strong></div>
               <div class="mini-row"><span>Digital Realty 延迟</span><strong>19 月</strong></div>
+              <div class="mini-row"><span>DLR fully leased portfolio</span><strong>288MW</strong></div>
               <div class="mini-row"><span>Meta/Reliance Jamnagar</span><strong>168MW</strong></div>
+              <div class="mini-row"><span>QTS Digital Gateway</span><strong>取消</strong></div>
             </div>
           </article>
         </div>
@@ -1350,7 +1358,7 @@
           <div class="section-number">06 / BOTTLENECKS &amp; REVERSAL</div>
           <div>
             <h2>关键不是“有没有需求”，而是回报和交付</h2>
-            <p class="section-intro">截至 2026-06-29，四类领先反转信号均未触发 yellow 或 red；book-to-bill、backlog/RPO 与租赁为 green，pipeline 滑坡因缺少足够历史承诺节点而为 gray。OpenAI 两条 10GW 远期部署线与 Meta/Reliance 168MW 租赁都强化了“继续扩张而非突然反转”的判断，但真正需要盯住的仍是利用率、租赁价格、客户释放容量与需求驱动延期。</p>
+            <p class="section-intro">截至 2026-07-06，四类领先反转信号中 pipeline 滑坡为 `red / alert`，book-to-bill、backlog/RPO 与租赁走弱仍为 `green / no_signal`。红色项来自 QTS Digital Gateway 项目取消，证据指向法律、许可和社区反对风险，不是已确认 AI 终端需求走弱；Digital Realty 288MW fully leased 组合和 Micron SCA RPO 仍显示租赁与供应链订单可见性偏强。</p>
           </div>
         </div>
 
@@ -1358,26 +1366,26 @@
           <article class="alert-card">
             <div class="alert-state">green / no signal</div>
             <h3>Book-to-bill</h3>
-            <p>Eaton 电气最新值仍为 1.2；补查历史官方口径后，Vertiv Q4 2025 也在 2.9x。本轮 OpenAI 与 Meta 新事实不是订单/收入比率。单季低于 1 转 yellow，连续两季低于 1 转 red。</p>
+            <p>Eaton 电气最新值仍为 1.2；补查历史官方口径后，Vertiv Q4 2025 也在 2.9x。本轮 Micron、Digital Realty 与 QTS 新事实不是订单/收入比率。单季低于 1 转 yellow，连续两季低于 1 转 red。</p>
             <small>覆盖：行业局部｜置信度：高</small>
           </article>
           <article class="alert-card">
             <div class="alert-state">green / no signal</div>
             <h3>Backlog / RPO</h3>
-            <p>Oracle RPO 官方确认同比 +363% 且顺增 850 亿美元，EMCOR 和 Quanta 的前瞻指标也仍在扩张；OpenAI 10GW 路线和 Meta/Reliance 168MW 是部署/租赁基线，不是 backlog 减速证据。</p>
+            <p>Micron disclosed more than USD 5bn of SCA RPO；Digital Realty 288MW 组合 fully leased；Oracle RPO 官方确认同比 +363% 且顺增 850 亿美元。最新覆盖未出现 backlog/RPO 同比下降或连续减速。</p>
             <small>覆盖：多公司、局部可比历史｜置信度：中高</small>
           </article>
           <article class="alert-card">
             <div class="alert-state">green / no signal</div>
             <h3>Leasing</h3>
-            <p>Equinix、Digital Realty、Applied Digital 和 Meta/Reliance 最新覆盖未显示租赁走弱；Meta/Reliance 168MW Jamnagar 属新增 lease baseline。下降至少 10%、连续下降或释放容量触发 alert。</p>
+            <p>Digital Realty 288MW Northern Virginia 组合 fully leased 且初始租期 15 年；Equinix、Applied Digital 和 Meta/Reliance 历史覆盖未显示撤租、缩租或释放容量。QTS 是项目 entitlement 取消，不是客户 lease cancellation。</p>
             <small>覆盖：多公司、部分二级来源｜置信度：中高</small>
           </article>
           <article class="alert-card">
-            <div class="alert-state gray">gray / insufficient data</div>
+            <div class="alert-state red">red / alert</div>
             <h3>Pipeline slippage</h3>
-            <p>OpenAI/NVIDIA 10GW、OpenAI/Broadcom 10GW、Jalapeno 2026 起部署和 Meta/Reliance 168MW 均形成未来交付基线；缺少承诺日期与实际投产日期对照，尚不能判断是否后移。</p>
-            <small>覆盖：多项目、缺少历史承诺｜置信度：中低</small>
+            <p>QTS reportedly withdrew its final legal appeal and terminated the Prince William Digital Gateway project. This triggers the project-cancellation rule, but the known cause is legal/regulatory opposition rather than confirmed AI customer demand weakness.</p>
+            <small>覆盖：项目级证据、行业局部｜置信度：中</small>
           </article>
         </div>
 
@@ -1388,9 +1396,9 @@
               <div class="flow-step"><span class="flow-dot"></span><span>模型与应用需求</span><strong>已规模化</strong></div>
               <div class="flow-step"><span class="flow-dot"></span><span>GPU 集群、HBM 与先进封装</span><strong>快速扩产</strong></div>
               <div class="flow-step"><span class="flow-dot"></span><span>电力设备、冷却与并网</span><strong>交期偏长</strong></div>
-              <div class="flow-step"><span class="flow-dot"></span><span>施工劳动力、融资与按期交付</span><strong>新约束</strong></div>
+              <div class="flow-step"><span class="flow-dot"></span><span>许可、诉讼、社区阻力与按期交付</span><strong>红色预警</strong></div>
             </div>
-            <p class="chart-note">合理推断，置信度：中。依据包括 GPU/H100e 百万级披露下限、Micron 与 Samsung 的 HBM4 路线图进展、OpenAI/Broadcom 自研推理芯片、变压器超过 36 个月交期、Meta 劳动力培训投入、Meta/Reliance 168MW 租赁、Applied Digital 项目融资与 1.2GW+ 已签约容量，以及 Oracle 官方确认的高资本开支与融资计划。</p>
+            <p class="chart-note">合理推断，置信度：中。依据包括 GPU/H100e 百万级披露下限、Micron 与 Samsung 的 HBM4 路线图进展、OpenAI/Broadcom 自研推理芯片、变压器超过 36 个月交期、Digital Realty 288MW fully leased 组合、Applied Digital 1.2GW+ 已签约容量，以及 QTS Digital Gateway 因法律/许可风险终止。</p>
           </article>
 
           <article class="reversal">
@@ -1427,6 +1435,9 @@
               <li>Menlo 的 370 亿美元为美国企业市场估算，不能与全球厂商收入直接相加。</li>
               <li>Q1 capex 代理值采用不同资产采购标签，方向可比强于绝对值可比。</li>
               <li>Oracle FY2026 capex、RPO 与 FY2027 外部融资计划现已由官方业绩披露支持；FY2027 gross capex 上限与净资本开支仍主要来自电话会二手转述。</li>
+              <li>Micron USD 5bn+ SCA RPO 是 defined-price strategic customer agreements 下的剩余履约义务，不等同于全部 HBM backlog。</li>
+              <li>Digital Realty USD 7.8bn 是 100% share portfolio value，包含 assumed debt 和 estimated remaining capex，不能当作云厂商 capex。</li>
+              <li>QTS Digital Gateway 取消触发 pipeline 红色预警，但已知原因是法律、许可和社区反对风险，不是已确认 AI 客户需求走弱。</li>
               <li>OpenAI/NVIDIA 最高 1000 亿美元为随 GW 部署逐步投资的战略意向，不是已发生 capex；OpenAI/Broadcom 10GW 是远期自研加速器部署目标。</li>
               <li>GPU 集群总数是公开披露下限。当前物理 GPU、H100e 等效算力和未来 pipeline 必须分开，AWS mixed AI chips 不计入当前 GPU 存量。</li>
               <li>席位 × 标价仅是低置信度参考，不是客户实际合同金额。</li>
@@ -1448,7 +1459,11 @@
             <a class="source-link" href="https://pr.tsmc.com/japanese/news/3281"><span class="source-date">2026-01-15</span><span>TSMC 2026 资本预算</span><span class="source-arrow">↗</span></a>
             <a class="source-link" href="https://www.eaton.com/us/en-us/company/news-insights/news-releases/2026/eaton-reports-record-first-quarter-2026-results.html"><span class="source-date">2026-04-30</span><span>Eaton 订单、backlog 与 book-to-bill</span><span class="source-arrow">↗</span></a>
             <a class="source-link" href="https://investor.digitalrealty.com/news-releases/news-release-details/digital-realty-reports-first-quarter-2026-results"><span class="source-date">2026-04-23</span><span>Digital Realty 租赁与已签约未起租 backlog</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://investor.digitalrealty.com/news-releases/news-release-details/digital-realty-announces-purchase-blackstone-interest-three"><span class="source-date">2026-06-29</span><span>Digital Realty 288MW fully leased Northern Virginia 组合</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://www.datacenterdynamics.com/en/news/qts-pulls-plug-on-prince-william-digital-gateway-data-center-project/"><span class="source-date">2026-07-03</span><span>QTS Digital Gateway 项目终止</span><span class="source-arrow">↗</span></a>
             <a class="source-link" href="https://s23.q4cdn.com/440135859/files/doc_earnings/2026/q4/earnings-result/4q26-pressrelease-final.pdf"><span class="source-date">2026-06-10</span><span>Oracle 官方 RPO、FY2026 capex 与 FY2027 融资</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://investors.micron.com/news-releases/news-release-details/micron-technology-inc-reports-record-results-third-quarter"><span class="source-date">2026-06-24</span><span>Micron FQ3 2026 数据中心 memory 收入与净 capex</span><span class="source-arrow">↗</span></a>
+            <a class="source-link" href="https://investors.micron.com/quarterly-results"><span class="source-date">2026-06-24</span><span>Micron prepared remarks：SCA RPO 与 HBM4 出货目标</span><span class="source-arrow">↗</span></a>
             <a class="source-link" href="https://investors.micron.com/news-releases/news-release-details/micron-ships-hbm4-key-customers-power-next-gen-ai-platforms"><span class="source-date">2025-06-10</span><span>Micron HBM4 向关键客户出样</span><span class="source-arrow">↗</span></a>
             <a class="source-link" href="https://ir.applieddigital.com/news-events/press-releases/detail/152/applied-digital-reaches-significant-milestone-surpassing-1"><span class="source-date">2026-05-20</span><span>Applied Digital 1.2GW+ 已签约容量基线</span><span class="source-arrow">↗</span></a>
             <a class="source-link" href="https://ir.applieddigital.com/news-events/press-releases/detail/153/applied-digital-secures-revolving-credit-facility-of-up-to"><span class="source-date">2026-06-08</span><span>Applied Digital 循环信贷安排</span><span class="source-arrow">↗</span></a>
@@ -1465,7 +1480,7 @@
 
   <footer class="footer">
     <div class="shell footer-inner">
-      <div>研究支持，不构成投资建议。报告展示层更新于 2026-06-29。</div>
+      <div>研究支持，不构成投资建议。报告展示层更新于 2026-07-06。</div>
       <div class="canonical-links">
         <a href="AI%20Cycle.md">数据集说明</a>
         <a href="AI%20Cycle%20Daily%20Notes.md">每日跟踪</a>

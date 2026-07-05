@@ -7,7 +7,7 @@ type: research-log
 domain: data
 status: ongoing
 created: 2026-06-03
-updated: 2026-06-29
+updated: 2026-07-06
 agent: investment-analyst-agent
 tags:
   - research-log/ai-cycle
@@ -22,6 +22,55 @@ source_notes:
 
 > [!warning] 反转预警规则
 > 每次运行必须逐项检查 [[reversal-alerts.csv]] 中的四类领先信号：book-to-bill、backlog/RPO、租赁和 pipeline。单期走弱记为 `yellow / watch`，满足连续性或明确下降/取消条件记为 `red / alert`，缺少可比数据记为 `gray / insufficient_data`。完整阈值和误报排除规则见 [[AI Cycle Data Collection Requirements]]。
+
+## 2026-07-06 Micron 供应强度、Digital Realty 租赁与 QTS 项目取消
+
+数据截止：2026-07-06 03:13，Asia/Shanghai。
+
+### 摘要
+
+本轮已重新对完整历史和最新可比期间执行四类领先反转检查；出现一个 `red / alert`：`Pipeline 滑坡`。触发原因是 QTS 终止 Prince William Digital Gateway 项目，属于项目取消和监管/法律执行风险；当前证据不支持把它解释为 AI 终端需求走弱、客户释放容量或融资失败。`Book-to-bill`、`Backlog / RPO` 和 `租赁走弱` 仍为 `green / no_signal`。Digital Realty 288MW fully leased Northern Virginia portfolio 和 Micron strategic customer agreement RPO 反而强化租赁与供应链订单可见性。
+
+### 新增已验证事实
+
+- Micron FQ3 2026 官方披露季度收入 414.56 亿美元，Cloud Memory 收入 137.69 亿美元，Core Data Center 收入 115.24 亿美元；净资本开支 71 亿美元。该项说明 AI/data-center memory 供应吞吐和资本投入继续上行，但不是云厂商 capex。
+- Micron 管理层披露 16 份 defined-price strategic customer agreements，剩余履约义务超过 50 亿美元，并称 HBM4 仍计划在 2026 自然年为 lead customer platform 开始高量出货。该事实提高 HBM 供给路线图和客户可见性置信度。
+- Digital Realty 官方披露将收购 Blackstone 在三座 Northern Virginia hyperscale data centers 的 80% 权益；组合 100% share 为 288MW IT capacity，fully leased，初始租期 15 年，年租金 escalator 为 3.6%，两座设施预计 2027 年上半年稳定，第三座预计 2028 年上半年稳定。
+- Data Center Dynamics 转述 Bloomberg 与法律进程称，QTS 撤回最终法律上诉并终止 Prince William Digital Gateway 项目。该项目取消触发 pipeline `red / alert`，但原因是 rezoning litigation / community opposition，不是已确认需求反转。
+
+### 四层增量检查
+
+- 需求侧：未确认到新的高质量 AI 应用/API 收入、付费席位、付费活跃或价格披露；因此主需求指标本轮不能判定加速，只能维持“无新增可比收入证据”。
+- Capex 侧：没有新增 hyperscaler 季度 PP&E / productive assets 数据。Micron 的 71 亿美元净资本开支属于供应侧 memory producer capex，Digital Realty 的 78 亿美元是 portfolio value，不得与云厂商 capex 相加。
+- 供给侧：Micron 数据中心 memory 收入、SCA RPO 和 HBM4 高量出货目标共同显示 HBM/DRAM 供给响应继续增强，但管理层仍提示 memory 和 storage 供应紧张可能延续到 2027 年以后。
+- 电力与机房交付：Digital Realty 288MW fully leased 组合是租赁强势基线；QTS Digital Gateway 终止说明 Northern Virginia entitlement / legal risk 能直接取消 pipeline，是本轮最重要的交付层风险。
+
+### 反转预警仪表盘
+
+| 信号 | 当前等级 | 本轮证据 | 覆盖 / 置信度 | 下一步 |
+|---|---|---|---|---|
+| Book-to-bill | `green / no_signal` | 未发现已覆盖电力设备或交付公司披露 book-to-bill 低于 1；Eaton Electrical 最新直接可比比率仍为 1.2。Micron、Digital Realty 和 QTS 新事实都不是 book-to-bill 指标 | 行业局部 / 高 | 继续补齐 Vertiv、Schneider Electric、ABB 与承包商的直接可比比率 |
+| Backlog / RPO | `green / no_signal` | Micron SCA RPO 超过 50 亿美元；Digital Realty 288MW 组合 fully leased；Oracle RPO 和交付链 backlog 历史基线仍为正。未见最新可比期间满足减速规则 | 跨供给与交付多公司、仍非全覆盖 / 中高 | 随下一轮季度披露补新增订单、RPO 和 backlog 增速，测试是否较前期下降至少 10 个百分点 |
+| 租赁走弱 | `green / no_signal` | Digital Realty 288MW Northern Virginia 组合 fully leased 且租期 15 年；未发现撤租、缩租、释放预留容量或需求驱动 downsizing。QTS 是项目 entitlement 取消，不是客户 lease cancellation | 多公司、官方与中等置信度二级来源 / 中高 | 分开跟踪新签租赁、起租、signed-not-commenced backlog、价格和项目权属/许可风险 |
+| Pipeline 滑坡 | `red / alert` | QTS 终止 Digital Gateway 项目，属于项目取消，触发红色规则；原因是法律/社区反对和 rezoning 风险，不是已确认需求走弱。Digital Realty 与 Micron 同期证据仍偏扩张 | 项目级证据 / 中 | 确认 QTS 是否把客户需求迁移到其他 campus，跟踪 Northern Virginia 替代容量、许可诉讼和实际送电/投运节点 |
+
+### 周期判断
+
+**已验证事实：**
+
+- Micron FQ3 2026 数据显示数据中心 memory 收入与资本投入继续快速扩张，且 strategic customer agreements 提供至少 50 亿美元 RPO 可见性。
+- Digital Realty 的 288MW fully leased Northern Virginia 组合说明核心市场 hyperscale 租赁需求仍强；这与 QTS 项目取消形成“需求仍强、许可/交付受限”的错配。
+- QTS Digital Gateway 项目终止是本轮唯一 `red / alert`，性质是项目取消和监管/法律风险，不是需求侧 revenue、RPO 或租赁指标下滑。
+
+**合理推断：**
+
+- 当前周期仍更像“扩张中段 / 产能追赶”，但风险重心进一步从 GPU/HBM 可得性转向机房权属、许可、并网、社区阻力和项目可交付性。
+- 主需求指标本轮没有新增官方收入披露，不能据此上调需求强度；不过租赁与供应侧客户承诺仍没有给出广泛需求反转证据。
+
+**不确定项：**
+
+- QTS 项目是否已有明确 AI 客户、预租或替代站点安排尚未从公司原始披露确认；因此不能把项目终止量化为客户需求损失。
+- Micron SCA RPO 的产品结构、客户集中度和交付时间未完整披露；HBM4 2026 高量出货目标仍需后续实际量产、认证和收入验证。
 
 ## 2026-06-29 OpenAI agent demand、10GW 自研加速器与印度机房基线
 
