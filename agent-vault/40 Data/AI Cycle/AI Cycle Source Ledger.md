@@ -7,7 +7,7 @@ type: source-ledger
 domain: data
 status: ongoing
 created: 2026-06-03
-updated: 2026-07-06
+updated: 2026-07-27
 agent: investment-analyst-agent
 tags:
   - source-ledger/ai-cycle
@@ -20,13 +20,31 @@ source_notes: []
 
 # AI 周期来源账本
 
-数据截止：2026-07-06 03:13，Asia/Shanghai。
+数据截止：2026-07-27 16:40，Asia/Shanghai。
 
 ## 来源可靠性规则
 
 - 高：原始监管文件、SEC XBRL/companyfacts、公司官方财报、投资者材料或交易所文件，且指标与结论直接对应。
 - 中：管理层官方评论或可信媒体报道，指标含义清晰，但无法直接从监管文件复核。
 - 低：来源访问受限、第三方估算、指标定义模糊，或推断依赖未披露假设。
+
+## 2026-07-27 新增来源
+
+| 来源 | 日期 | 链接 | 支持内容 | 置信度 |
+|---|---:|---|---|---|
+| Bloomberg Linea: OpenAI work agents reach 10mn users | 2026-07-21 | https://www.bloomberglinea.com/english/openais-work-agents-reach-10-million-users-in-challenge-to-microsoft/ | OpenAI Codex 与 ChatGPT Work 合计用户超过 1000 万、较 7 月初近乎翻倍 | 中低 |
+| TSMC 2Q26 earnings transcript | 2026-07-17 | https://investor.tsmc.com/english/quarterly-results/2026/q2 | 2Q26 收入 402 亿美元、HPC 收入占比 66%、HPC 顺增 20%、2026 capex 指引上调至 600-640 亿美元 | 高 |
+| Digital Realty Q2 2026 results | 2026-07-24 | https://investor.digitalrealty.com/news-releases/news-release-details/digital-realty-reports-second-quarter-2026-results | Q2 bookings、129.8MW signed capacity、record signed-not-commenced backlog、2026 net development capex 指引上调 | 高 |
+| OpenAI Project Camellia infrastructure announcement | 2026-07-17 | https://openai.com/index/building-ai-infrastructure-with-the-effingham-county-community/ | Georgia Project Camellia 3.2GW 计划容量、2028-2032 分阶段供电、社区/电力配套承诺 | 高 |
+| U.S. DOE Ohio AI data center partnership announcement | 2026-03-20 | https://www.energy.gov/articles/doe-partners-softbank-group-and-state-ohio-transform-portsmouth-site-epicenter-ai-data-center | SoftBank / Ohio 10GW AI data center power strategy and Portsmouth redevelopment baseline | 高 |
+
+## 2026-07-27 访问与口径说明
+
+- 本轮自 2026-07-06 数据截止后检索新增披露，同时补入 DOE 2026-03-20 官方 Ohio 10GW 电力/机房基线；该行用于完善 project pipeline 历史，不代表 2026-07-27 新签约。
+- Bloomberg Linea 的 OpenAI 工作代理用户数是二级媒体转述，未披露 Codex 与 ChatGPT Work 产品拆分、付费比例、活跃窗口或收入转化，因此只作为需求使用量参考，不用于判定主需求收入加速。
+- TSMC 的 600-640 亿美元 2026 capex 指引上调属于 foundry / advanced packaging 供给侧资本开支，不可与 Microsoft、Alphabet、Amazon、Meta 或 Oracle 的买方 PP&E 直接相加。
+- Digital Realty Q2 bookings 低于 Q1 异常大单，但 signed-not-commenced backlog 达到 record USD 1.9bn，且公司披露 7 月 hyperscale / investment-grade 客户租赁；因此本轮不把单季 bookings 正常化判为租赁走弱。
+- Project Camellia 3.2GW 与 DOE/SoftBank Ohio 10GW 均是远期送电/项目基线。只有未来相对承诺节点出现后移、缩量、取消、融资失败或客户释放容量时，才升级为 pipeline slippage。
 
 ## 2026-07-06 新增来源
 

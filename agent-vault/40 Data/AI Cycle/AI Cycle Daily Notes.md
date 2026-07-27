@@ -7,7 +7,7 @@ type: research-log
 domain: data
 status: ongoing
 created: 2026-06-03
-updated: 2026-07-06
+updated: 2026-07-27
 agent: investment-analyst-agent
 tags:
   - research-log/ai-cycle
@@ -22,6 +22,57 @@ source_notes:
 
 > [!warning] 反转预警规则
 > 每次运行必须逐项检查 [[reversal-alerts.csv]] 中的四类领先信号：book-to-bill、backlog/RPO、租赁和 pipeline。单期走弱记为 `yellow / watch`，满足连续性或明确下降/取消条件记为 `red / alert`，缺少可比数据记为 `gray / insufficient_data`。完整阈值和误报排除规则见 [[AI Cycle Data Collection Requirements]]。
+
+## 2026-07-27 TSMC capex 上调、Digital Realty 租赁强度与远期电力基线
+
+数据截止：2026-07-27 16:40，Asia/Shanghai。
+
+### 摘要
+
+本轮已重新对完整历史和最新可比期间执行四类领先反转检查；仍有一个 `red / alert`：`Pipeline 滑坡`。红色项延续自 QTS Digital Gateway 项目终止，性质仍是项目级法律/许可风险，并非已确认的 AI 终端需求下滑或客户释放容量。本轮新增 TSMC 2026 capex 指引上调至 600-640 亿美元、Digital Realty record signed-not-commenced backlog、Project Camellia 3.2GW 和 DOE/SoftBank Ohio 10GW 电力基线，均偏扩张或建立远期交付基线；`Book-to-bill`、`Backlog / RPO` 和 `租赁走弱` 为 `green / no_signal`。
+
+### 新增已验证事实
+
+- TSMC 2Q26 官方电话会披露季度收入 402 亿美元，HPC 平台占收入 66% 且顺增 20%；管理层将 2026 年资本预算从 520-560 亿美元上调至 600-640 亿美元。该项是 foundry/advanced packaging 供给侧扩张，不是终端 AI 应用收入，也不是 hyperscaler PP&E。
+- Digital Realty 官方披露 Q2 bookings 为 3.07 亿美元 annualized GAAP base rent（100% share）、对应 129.8MW signed capacity；signed-not-commenced backlog 升至 record 19 亿美元，平均起租滞后 20 个月，并将 2026 net development capex 指引上调至 42.5-47.5 亿美元。
+- OpenAI 披露 Project Camellia in Effingham County, Georgia 将由 Georgia Power 支持 3.2GW planned capacity，预计 2028-2032 年分阶段供电。该事实是远期项目与电力基线，长交付周期本身不是 pipeline slippage。
+- DOE 2026-03-20 官方公告补入 Ohio / SoftBank 10GW AI data center power strategy 历史基线，包括 9.2GW gas-fired generation 与 800MW 其他能源组合；该项用于完善 pipeline 监控，不代表本轮新签约。
+- Bloomberg Linea 报道 OpenAI Codex 与 ChatGPT Work 合计用户超过 1000 万、较 7 月初近乎翻倍。由于未披露付费比例、活跃窗口、产品拆分或收入，本轮仅作为低至中等置信度的使用量参考。
+
+### 四层增量检查
+
+- 需求侧：OpenAI 工作代理用户数若属实，说明 agentic work 使用扩张，但缺少 AI 应用/API 收入、付费席位、价格和留存口径；主需求指标本轮不能判定新一轮收入加速。
+- Capex 侧：未确认 Microsoft、Alphabet、Amazon、Meta 或 Oracle 新一季 PP&E / productive assets 事实。TSMC 与 Digital Realty 的 capex 指引分别属于供给侧和机房运营商开发 capex，不可与云厂商 capex 相加。
+- 供给侧：TSMC 上调 capex 且 HPC 占比提升，说明先进制程、封装和 HPC 产能响应仍在加强；这降低了“供给不跟进”的担忧，但也把未来监控重点推向利用率和回报周期。
+- 电力与机房交付：Digital Realty record backlog 和 Project Camellia / Ohio 远期电力基线显示租赁与电力 pipeline 仍在扩张；QTS Digital Gateway 取消仍提示许可、诉讼、社区阻力可以让项目级 pipeline 归零。
+
+### 反转预警仪表盘
+
+| 信号 | 当前等级 | 本轮证据 | 覆盖 / 置信度 | 下一步 |
+|---|---|---|---|---|
+| Book-to-bill | `green / no_signal` | 未发现电力或机房交付公司披露直接可比 book-to-bill 低于 1；Eaton Electrical 最新覆盖值仍为 1.2。Digital Realty、TSMC、OpenAI 与 DOE 新事实都不是设备订单/收入比率 | 行业局部 / 高 | 补 Q2 2026 Eaton、Vertiv、Schneider Electric、ABB 和承包商可比比率，避免把局部覆盖泛化 |
+| Backlog / RPO | `green / no_signal` | Digital Realty signed-not-commenced backlog 达 record 19 亿美元；TSMC 上调 capex 至 600-640 亿美元；Oracle RPO 与 Micron SCA RPO 历史基线仍扩张。未见最新覆盖样本满足减速规则 | 跨供给与交付多公司、仍非全覆盖 / 中高 | 用 Q2 披露补 backlog/RPO 增速，并与收入增速比较，区分正常交付转化与新增订单不足 |
+| 租赁走弱 | `green / no_signal` | Digital Realty Q2 bookings 为 3.07 亿美元、129.8MW，低于 Q1 异常大单但为公司历史第二高季度；signed-not-commenced backlog 创新高且 7 月仍有 hyperscale / investment-grade 租赁披露 | 数据中心运营商局部 / 中高 | 连续跟踪 Q3/Q4 bookings、renewal spread、价格、预租率和 signed-not-commenced backlog |
+| Pipeline 滑坡 | `red / alert` | QTS Digital Gateway 项目终止仍触发项目取消红色规则；Project Camellia 3.2GW 与 Ohio 10GW 是远期基线，不是后移证据。当前红色项是法律/许可项目风险，不是广泛 AI 需求反转 | 项目级证据 / 中 | 确认 QTS 是否有替代 campus 或客户迁移；为 Camellia/Ohio 建立送电、许可、融资、客户与投运节点 |
+
+### 周期判断
+
+**已验证事实：**
+
+- TSMC 2Q26 收入、HPC 占比与 capex 上调直接显示半导体供给链仍在为 AI/HPC 需求扩产。
+- Digital Realty Q2 租赁与 record signed-not-commenced backlog 未显示租赁走弱，且 net development capex 指引上调说明机房运营商仍在加大交付投入。
+- OpenAI Project Camellia 与 DOE/SoftBank Ohio 把 AI 数据中心电力 pipeline 推向多 GW、跨多年交付；这些是未来监控基线，不是当前已投产容量。
+- 四类领先反转检查已全部执行；截至本轮，唯一 `red / alert` 仍是项目级 pipeline 取消风险。
+
+**合理推断：**
+
+- 当前周期仍更像“扩张中段 / 产能追赶”，不是订单全面见顶。新增证据把瓶颈进一步指向先进制程/封装扩产兑现、机房送电、许可、社区接受度和开发 capex 消化。
+- Digital Realty Q2 bookings 低于 Q1 不应单独判为租赁走弱，因为 Q1 是异常大单，Q2 仍是高位且 backlog 创纪录；后续若连续两季新签、价格或 backlog 共同走弱，才需要升级。
+
+**不确定项：**
+
+- OpenAI 工作代理用户数来自二级媒体，缺少收入、付费、活跃定义和产品拆分，不能替代主需求收入指标。
+- Project Camellia 3.2GW 与 Ohio 10GW 的实际客户、融资、许可、设备、并网和投运节点仍需逐项验证；远期交付计划不能直接视为延期。
 
 ## 2026-07-06 Micron 供应强度、Digital Realty 租赁与 QTS 项目取消
 
