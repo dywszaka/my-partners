@@ -7,7 +7,7 @@ type: source-ledger
 domain: data
 status: ongoing
 created: 2026-06-03
-updated: 2026-07-27
+updated: 2026-08-03
 agent: investment-analyst-agent
 tags:
   - source-ledger/ai-cycle
@@ -20,13 +20,33 @@ source_notes: []
 
 # AI 周期来源账本
 
-数据截止：2026-07-27 16:40，Asia/Shanghai。
+数据截止：2026-08-03 11:22，Asia/Shanghai。
 
 ## 来源可靠性规则
 
 - 高：原始监管文件、SEC XBRL/companyfacts、公司官方财报、投资者材料或交易所文件，且指标与结论直接对应。
 - 中：管理层官方评论或可信媒体报道，指标含义清晰，但无法直接从监管文件复核。
 - 低：来源访问受限、第三方估算、指标定义模糊，或推断依赖未披露假设。
+
+## 2026-08-03 新增来源
+
+| 来源 | 日期 | 链接 | 支持内容 | 置信度 |
+|---|---:|---|---|---|
+| Microsoft FY2026 Q4 earnings call | 2026-07-29 | https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q4 | AI business ARR、M365 Copilot paid seats、GitHub Copilot revenue growth、Q4 capex、CY2026 capex presentation change、datacenter/GW additions、RPO interpretation | 高 |
+| Microsoft FY2026 Q4 metrics | 2026-07-29 | https://www.microsoft.com/en-us/investor/earnings/fy-2026-q4/metrics | Commercial RPO 6780 亿美元、同比 +84% | 高 |
+| Meta Q2 2026 results | 2026-07-30 | https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Second-Quarter-2026-Results/ | Q2 capex including finance leases、2026 capex guidance narrowed to 1300-1450 亿美元 | 高 |
+| Amazon Q2 2026 results | 2026-07-30 | https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Second-Quarter-Results/default.aspx | AWS revenue、Q2 property and equipment purchases、经营现金流与自由现金流口径 | 高 |
+| AP: Amazon Q2 2026 AI capex report | 2026-07-31 | https://apnews.com/article/b4ce02b4666a35b8975823c5c22072ee | Amazon 2026 capex 上调至 2200 亿美元以上、AWS/chips/AI 年化 run-rate 说法 | 中 |
+| Business Insider: Alphabet Q2 2026 AI and cloud metrics | 2026-07-22 | https://www.businessinsider.com/google-ai-cloud-growth-gemini-app-customers-earnings-2026-7 | Gemini app MAU、direct API tokens、Google Cloud backlog、2026 capex 上调至约 2000 亿美元 | 中 |
+| Barron's: Vertiv Q2 2026 results coverage | 2026-07-30 | https://www.barrons.com/articles/vertiv-stock-ai-data-center-earnings-d868ed87 | Vertiv supplier-quality / component-availability revenue timing shift | 中 |
+
+## 2026-08-03 访问与口径说明
+
+- 本轮检索 2026-07-27 后的新增披露，同时补入 Alphabet 2026-07-22 Q2 指标，因为它在上次运行前已发布但尚未进入 canonical 数据；Alphabet 相关行暂以可信媒体转述标为中等置信度，后续需补官方 release、transcript 或 SEC 8-K。
+- Microsoft CY2026 capex 从此前 1900 亿美元表述调整到约 1750 亿美元，管理层解释为 lease accounting / partner-owned assets 口径变化，并同时给出 FY2027 spend 继续增长的指引；因此本轮不把它写成 capex 削减或需求反转。
+- Microsoft Commercial RPO headline YoY growth 从此前 OpenAI 大单拉动的高位降至 +84%，触发 `backlog_rpo_deceleration` 的 `yellow / watch`。但 ex-OpenAI RPO 仍同比 +25%，且 sequential RPO 增量来自 frontier labs 以外客户，所以不升级为 `red / alert`。
+- Amazon 官方 release 可验证 AWS revenue 和 P&E purchases；2200 亿美元以上 capex 指引与 AWS/chips/AI run-rate 目前来自 AP 对电话会的报道，先以中等置信度记录。
+- Vertiv 供应商质量和部件可得性导致 revenue timing shift，是执行/供给瓶颈观察项；目前没有项目级承诺日期后移、客户释放容量或需求驱动取消，不能直接判为需求反转。
 
 ## 2026-07-27 新增来源
 

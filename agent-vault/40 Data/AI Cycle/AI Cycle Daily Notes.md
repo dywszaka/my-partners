@@ -7,7 +7,7 @@ type: research-log
 domain: data
 status: ongoing
 created: 2026-06-03
-updated: 2026-07-27
+updated: 2026-08-03
 agent: investment-analyst-agent
 tags:
   - research-log/ai-cycle
@@ -22,6 +22,58 @@ source_notes:
 
 > [!warning] 反转预警规则
 > 每次运行必须逐项检查 [[reversal-alerts.csv]] 中的四类领先信号：book-to-bill、backlog/RPO、租赁和 pipeline。单期走弱记为 `yellow / watch`，满足连续性或明确下降/取消条件记为 `red / alert`，缺少可比数据记为 `gray / insufficient_data`。完整阈值和误报排除规则见 [[AI Cycle Data Collection Requirements]]。
+
+## 2026-08-03 Hyperscaler Q2 capex、AI 使用货币化与 RPO 观察
+
+数据截止：2026-08-03 11:22，Asia/Shanghai。
+
+### 摘要
+
+本轮已重新对完整历史和最新可比期间执行四类领先反转检查；出现一个 `yellow / watch` 和一个 `red / alert`。黄色项是 `Backlog / RPO`：Microsoft Commercial RPO headline 同比增速降至 +84%，较此前 OpenAI 大单拉动的高位明显降温，但 ex-OpenAI RPO 仍同比 +25%，且顺序增量来自 frontier labs 以外客户，因此是观察项而非需求反转确认。红色项仍是 `Pipeline 滑坡`：QTS Digital Gateway 项目终止继续触发项目取消规则，性质仍是法律/许可项目风险，不是已确认的 AI 终端需求下滑。`Book-to-bill` 与 `租赁走弱` 为 `green / no_signal`。
+
+### 新增已验证事实
+
+- Microsoft FY2026 Q4 官方披露 AI business annual revenue run rate 超过 700 亿美元、同比增长超过 120%；Microsoft 365 Copilot paid seats 超过 3000 万；GitHub Copilot revenue sequential growth 超过 60%，且 GitHub Copilot 超过 5000 万用户、超过 1000 万 paid users。
+- Microsoft Q4 capex 为 410 亿美元，较 Q3 的 319 亿美元继续上升；管理层预计 calendar 2026 capex 约 1750 亿美元，但说明这是 lease-accounting / partner-owned asset 口径变化，不代表底层基础设施投入减少。公司还披露 Q4 新增超过 1GW capacity，FY2026 新增超过 2GW。
+- Microsoft Commercial RPO 为 6780 亿美元、同比 +84%；管理层同时披露 ex-OpenAI RPO 同比 +25%，并称顺序 RPO 增量全部来自 frontier labs 以外客户。
+- Meta Q2 官方披露 capex including finance-lease principal payments 为 310.8 亿美元，2026 capex 指引收窄至 1300-1450 亿美元，较上一中点小幅上调。
+- Amazon Q2 官方披露 AWS revenue 为 422.32 亿美元、同比 +36.3%，Q2 property and equipment purchases 为 542.08 亿美元；AP 转述电话会称 Amazon 将 2026 capex 预期上调至 2200 亿美元以上，并称 AWS、chips 和 AI 年化 run-rate 均超过 250 亿美元。
+- Alphabet Q2 指标暂以可信媒体转述记录：Gemini app monthly active users 约 9.5 亿，direct API tokens 约 220 亿 / minute，Google Cloud backlog 约 5140 亿美元，2026 capex 约 2000 亿美元。由于本轮未能直接归档官方 transcript / release，置信度暂为中。
+- Vertiv Q2 披露相关媒体报道显示供应商质量和部件可得性造成 revenue timing shift。该项是供给/执行瓶颈观察，不是客户释放容量或需求驱动取消。
+
+### 四层增量检查
+
+- 需求侧：Microsoft 的 AI ARR、Copilot paid seats、GitHub Copilot monetization，以及 Alphabet direct API tokens 与 Gemini MAU，均支持使用量和部分商业化继续扩张；但主需求指标仍受口径限制，因为 Alphabet 与 Amazon 多项 AI 指标尚未拆出应用/API 收入。
+- Capex 侧：Microsoft、Meta、Amazon 与 Alphabet 的 Q2 / 2026 capex 证据整体仍上行或维持高位。Microsoft calendar 2026 capex 表述下降是会计口径变动，不应直接解读为投资收缩。
+- 供给侧：TSMC、Micron、OpenAI/Broadcom、Amazon chips 和 hyperscaler 自建 capacity 仍显示供给响应加强；最需要跟踪的是实际出货、上线、利用率和单位经济性，而不是仅看远期 GW 数字。
+- 电力与机房交付：Microsoft 新增 GW 与 datacenter deployment 是扩张基线；Vertiv 的 revenue timing shift 提示部件供应和质量风险可能影响交付节奏，但尚未达到项目级 slippage 证据门槛。
+
+### 反转预警仪表盘
+
+| 信号 | 当前等级 | 本轮证据 | 覆盖 / 置信度 | 下一步 |
+|---|---|---|---|---|
+| Book-to-bill | `green / no_signal` | 未发现新增来源披露直接可比 book-to-bill 低于 1；Eaton Electrical 最新覆盖值仍为 1.2。Microsoft 新增 capacity、hyperscaler capex、Amazon P&E 和 Vertiv timing shift 都不是设备订单/收入比率 | 行业局部 / 高 | 补 Q2 2026 Eaton、Vertiv、Schneider Electric、ABB 与承包商直接可比比率 |
+| Backlog / RPO | `yellow / watch` | Microsoft Commercial RPO headline 增速降至 +84%，较此前 OpenAI 大单拉动的高位降温；但 ex-OpenAI RPO +25%，顺序增量来自 frontier labs 以外客户。Alphabet Cloud backlog reportedly 升至 5140 亿美元，Oracle、Micron 和 Digital Realty 历史基线仍扩张 | 跨 cloud / backlog 多公司，部分二级来源 / 中高 | 下季逐项比较 Microsoft ex-OpenAI RPO、Google Cloud backlog、Oracle RPO、Digital Realty signed-not-commenced backlog 与收入增速 |
+| 租赁走弱 | `green / no_signal` | 未确认撤租、缩租、释放预留容量或需求驱动 downsizing。Digital Realty record signed-not-commenced backlog、Applied Digital 和 Meta/Reliance 租赁基线仍偏扩张；Microsoft 本季新增超过 1GW capacity | 数据中心运营商与 hyperscaler 交付局部 / 中高 | 分开跟踪新签租赁、起租、signed-not-commenced backlog、预租率、renewal spread 和取消披露 |
+| Pipeline 滑坡 | `red / alert` | QTS Digital Gateway 项目终止仍触发项目取消红色规则。Microsoft Q4 新增 1GW+ capacity 与 31 个国家 datacenter additions 是交付扩张证据；Vertiv timing shift 是执行风险观察，但缺少项目级承诺日期后移 | 项目级证据 / 中 | 确认 QTS 客户或替代 campus；为 Vertiv 暴露项目、Camellia、Ohio、OpenAI/NVIDIA 与 OpenAI/Broadcom 建立承诺 vs 实际节点 |
+
+### 周期判断
+
+**已验证事实：**
+
+- Microsoft 官方披露 AI revenue run-rate、Copilot paid seats、GitHub Copilot monetization、capex 和 physical capacity 同时扩张。
+- Meta 与 Amazon 的 Q2 capital spending 继续大幅高于去年同期；Alphabet 2026 capex 与 backlog 也据媒体转述继续上调。
+- 四类领先反转检查已全部执行；本轮 `Backlog / RPO` 为 `yellow / watch`，`Pipeline 滑坡` 为 `red / alert`，其余两项为 `green / no_signal`。
+
+**合理推断：**
+
+- 当前周期仍更像“扩张中段 / 产能追赶”，不是广泛需求反转。需求侧商业化证据比上轮更强，capex 侧并未出现可验证削减。
+- 最可能的下一处瓶颈仍在电力/并网、许可、部件交付质量、先进封装/HBM 兑现和大规模 capacity 转收入速度。
+
+**不确定项：**
+
+- Alphabet 和 Amazon 的部分 AI run-rate、capex guidance 与 API 使用指标暂依赖可信媒体/电话会转述，需要后续补官方 transcript 或 filing。
+- Microsoft headline RPO 降温是否只是 OpenAI 大单 timing / lapping，还是广义 backlog 增速见顶的早期信号，需要至少下一个可比期间验证；不得用 ex-OpenAI 稳定来忽略 headline 降温，也不得把单期 headline 降温升级为 red。
 
 ## 2026-07-27 TSMC capex 上调、Digital Realty 租赁强度与远期电力基线
 
