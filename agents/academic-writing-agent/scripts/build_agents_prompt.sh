@@ -7,6 +7,4 @@ REPO_ROOT="$(cd "$AGENT_DIR/../.." && pwd)"
 
 "$REPO_ROOT/scripts/build_agents_prompt.sh" \
   "${1:-$AGENT_DIR/AGENTS.md}" \
-  "${2:-$AGENT_DIR/templates}" \
-  "$REPO_ROOT/capabilities/thinking-coach.md" \
-  "$REPO_ROOT/capabilities/template-guided-writing.md"
+  "${2:-$AGENT_DIR/templates}"

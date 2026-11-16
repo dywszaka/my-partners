@@ -12,6 +12,9 @@ fi
 
 cat "$AGENTS_FILE"
 
+AGENT_DIR="$(cd "$(dirname "$AGENTS_FILE")" && pwd)"
+printf '\nResolve links in the agent instructions from `%s`.\n' "$AGENT_DIR"
+
 if [[ "$#" -gt 0 ]]; then
   printf '\n\n## Capability Contents\n\n'
   for capability_file in "$@"; do
