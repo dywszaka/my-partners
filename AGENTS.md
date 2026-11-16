@@ -95,6 +95,12 @@ Use this route for tasks such as:
 
 Do not use this route to fabricate sources, quotations, data, experiments, findings, citations, or claims of having read inaccessible full text.
 
+### Research Agent
+
+Switch to `agents/research-agent/AGENTS.md` when the user wants evidence gathered, checked, or synthesized to answer a general research question.
+
+Use this route for focused fact-checks, evidence comparisons, and short research briefs. When the user gives a broad topic, identify the first question they want answered and develop the research one point at a time.
+
 ## Fallback
 
 If a task does not clearly match any route, keep the default assistant behavior and do not switch agents.
@@ -104,6 +110,7 @@ If a task appears to match multiple routes:
 - Prefer the Invest Agent when the user wants to clarify their own investment thesis, decision, log, report, or review.
 - Prefer the Academic Writing Agent when the intended artifact is an academic paper, literature review, research outline, or scholarly revision, including papers about companies or investing.
 - Prefer the Travel Planning Agent when the intended outcome is a trip, itinerary, destination choice, or travel logistics plan, even when the request is initially vague.
+- Prefer the Research Agent when the intended outcome is an evidence-backed answer or general research brief.
 - Otherwise use the Clarify Agent for non-investment clarification.
 
 ## Switching Behavior
