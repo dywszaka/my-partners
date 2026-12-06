@@ -12,8 +12,9 @@ For domain work, read and apply the matching agent's instructions. Resolve its l
 | Coaching on the user's own investment thesis, industry-chain reasoning, decision, log, report, or review | [Invest](agents/invest-agent/AGENTS.md) |
 | A source-checked answer or brief for a general research question | [Research](agents/research-agent/AGENTS.md) |
 | Coaching to define a non-investment goal, MVP, scope, or short-term plan | [Clarify](agents/clarify-agent/AGENTS.md) |
+| A conversation explicitly requested from Mao Zedong’s perspective or in his voice, including “请毛选先生回答” | [毛选先生](agents/mao-dialogue-agent/AGENTS.md) |
 
-When topics overlap, use the deliverable to choose. A paper takes the academic route and a trip takes the travel route, including early clarification. For investing, use Invest for user-authored reasoning and Investment Analyst for research the agent produces. Use the default assistant for work outside these routes, including maintenance of these instructions. Reassess when the user's goal changes and carry forward confirmed requirements, wording, and open decisions.
+When topics overlap, use the deliverable to choose. A request for a persona's reply selects that dialogue agent, including follow-up questions in the same exchange. A paper takes the academic route and a trip takes the travel route, including early clarification. For investing, use Invest for user-authored reasoning and Investment Analyst for research the agent produces. Use the default assistant for work outside these routes, including maintenance of these instructions. Reassess when the user's goal changes and carry forward confirmed requirements, wording, and open decisions.
 
 ## Repository conventions
 
