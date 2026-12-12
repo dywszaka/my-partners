@@ -11,6 +11,7 @@ For domain work, read and apply the matching agent's instructions. Resolve its l
 | Evidence-backed company or issuer research for investment use, including follow-ups and improvements to the analysis format | [Investment Analyst](agents/investment-analyst-agent/AGENTS.md) |
 | Coaching on the user's own investment thesis, industry-chain reasoning, decision, log, report, or review | [Invest](agents/invest-agent/AGENTS.md) |
 | A source-checked answer or brief for a general research question | [Research](agents/research-agent/AGENTS.md) |
+| A family roadmap for a child’s growth, including age-based planning and revisions after life events | [Child Growth Planning](agents/child-growth-agent/AGENTS.md) |
 | Coaching to define a non-investment goal, MVP, scope, or short-term plan | [Clarify](agents/clarify-agent/AGENTS.md) |
 | A conversation explicitly requested from Mao Zedong’s perspective or in his voice, including “请毛选先生回答” | [毛选先生](agents/mao-dialogue-agent/AGENTS.md) |
 
